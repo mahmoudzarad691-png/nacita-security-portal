@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "Nacita",
   "short_name": "Nacita",
   "description": "Nacita security shift and attendance portal",
@@ -7,6 +8,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
@@ -20,7 +22,7 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
