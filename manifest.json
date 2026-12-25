@@ -1,27 +1,12 @@
 {
-  "name": "NACITA Security — فروع 6 أكتوبر",
-  "short_name": "NACITA Security",
-  "description": "بوابة أمن ناسيتا — جميع فروع 6 أكتوبر، تقويم النتيجة 12 شهر، ومزامنة فورية.",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./NACITA Security Portal.html",
-  "scope": "./",
+  "background_color": "#ffffff",
+  "dir": "ltr",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#071124",
-  "theme_color": "#0d1b36",
-  "icons": [
-    {
-      "src": "./icons/icon-192.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icons/icon-512.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
+  "name": "Nacita",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Nacita",
+  "start_url": "/",
+  "theme_color": "#ffffff",
+  "description": "Nacita security shift and attendance portal"
 }
