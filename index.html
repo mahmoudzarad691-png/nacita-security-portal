@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NACITA Security - All October Branches Portal</title>
+  <style>
+    :root {
+      --bg: #071124;
+      --panel: #0d1b36;
+      --panel-2: #122447;
+      --border: #27416e;
+      --text: #f3f6fc;
+      --muted: #9eb0cf;
+      --gold: #f5b935;
+      --gold-soft: rgba(245, 185, 53, 0.14);
+      --green: #16a34a;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --blue: #2563eb;
+      --teal: #0f766e;
+      --orange: #f97316;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #102347 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 46px;
+    }
+
+    .hidden { display: none !important; }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(13, 27, 54, 0.96);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #091326;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 18px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-gold {
+      border-color: rgba(245, 185, 53, 0.65);
+      background: linear-gradient(180deg, rgba(245, 185, 53, 0.08), rgba(13, 27, 54, 0.96));
+    }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+    input, select, button {
+      font-family: inherit;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--panel-2);
+    }
+    input::placeholder { color: #7c90b5; }
+    button { cursor: pointer; font-weight: 700; transition: transform 0.12s ease; }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-gold { background: var(--gold); color: #091326; border-color: var(--gold); }
+    .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-purple { background: var(--purple); color: #fff; border-color: var(--purple); }
+    .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .btn-ghost { background: transparent; color: var(--text); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .pill-gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(245, 185, 53, 0.5); }
+    .muted { color: var(--muted); font-size: 12px; }
+
+    .auth-shell {
+      max-width: 440px;
+      margin: 22px auto 44px;
+      background: linear-gradient(180deg, rgba(11, 20, 38, 0.98) 0%, rgba(5, 11, 23, 0.99) 100%);
+      border: 1.5px solid rgba(245, 185, 53, 0.58);
+      border-radius: 34px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(245, 185, 53, 0.12);
+    }
+
+    .auth-emblem {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 10px;
+      border-radius: 22px;
+      background: #071022;
+      border: 2px solid rgba(245, 185, 53, 0.85);
+      display: grid;
+      place-items: center;
+    }
+
+    .auth-brand-en { color: var(--gold); font-weight: 900; letter-spacing: 3px; font-size: 15px; margin-bottom: 6px; }
+    .auth-brand-ar { margin: 0; color: #f8fafc; font-size: 24px; font-weight: 900; line-height: 1.3; }
+    .auth-sub-en { margin-top: 6px; color: #d6b25e; font-size: 12px; font-weight: 600; }
+
+    .gate-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0 14px; }
+    .gate-tab {
+      padding: 12px 8px;
+      text-align: center;
+      background: rgba(10, 19, 36, 0.95);
+      color: #e2e8f0;
+      border: 1.5px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .gate-tab .gate-ar { font-size: 16px; font-weight: 900; pointer-events: none; }
+    .gate-tab .gate-en { font-size: 11px; font-weight: 600; color: #94a3b8; pointer-events: none; }
+    .gate-tab.active {
+      background: rgba(245, 185, 53, 0.16);
+      color: var(--gold);
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(245, 185, 53, 0.24);
+    }
+    .gate-tab.active .gate-en { color: #e5be5c; }
+
+    .active-gate-banner {
+      background: rgba(8, 15, 29, 0.96);
+      border: 1.5px solid rgba(245, 185, 53, 0.45);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .active-gate-label { font-size: 14px; font-weight: 800; color: #f8fafc; }
+
+    .auth-field { margin-bottom: 14px; }
+    .auth-field label { display: block; text-align: right; color: var(--gold); font-size: 14px; font-weight: 800; margin-bottom: 7px; }
+    .auth-input-wrap { position: relative; display: flex; align-items: center; }
+    .auth-input {
+      width: 100%;
+      background: rgba(9, 17, 33, 0.96);
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 15px;
+      color: #f8fafc;
+    }
+    .auth-input:focus { outline: none; border-color: var(--gold); }
+    .eye-btn { position: absolute; left: 12px; background: transparent; border: none; padding: 4px 8px; font-size: 17px; color: #cbd5e1; }
+
+    .auth-error {
+      margin: 6px 0 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      color: #fecaca;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .btn-auth-submit {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(180deg, #ffd466 0%, #eab308 100%);
+      color: #071124;
+      font-size: 17px;
+      font-weight: 900;
+      box-shadow: 0 8px 24px rgba(245, 185, 53, 0.28);
+      margin-top: 4px;
+    }
+
+    .btn-forgot-pill {
+      width: 100%;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(8, 15, 29, 0.95);
+      border: 1.5px solid rgba(245, 185, 53, 0.52);
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .auth-leaders { margin-top: 16px; display: flex; flex-direction: column; gap: 9px; }
+    .leader-pill {
+      background: rgba(7, 13, 25, 0.96);
+      border: 1.5px solid rgba(245, 185, 53, 0.35);
+      border-radius: 999px;
+      padding: 10px 18px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .leader-pill span { color: var(--gold); }
+
+    .stat-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; }
+    .stat-num { font-size: 26px; font-weight: 900; color: var(--gold); margin-top: 4px; }
+
+    .staff-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .mini-stat {
+      background: rgba(7, 17, 36, 0.72);
+      border: 1px solid rgba(245, 185, 53, 0.28);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .uniform-box {
+      background: rgba(7, 17, 36, 0.65);
+      border: 1px dashed rgba(245, 185, 53, 0.35);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dev-lock-banner {
+      background: rgba(245, 185, 53, 0.12);
+      border: 1.5px solid rgba(245, 185, 53, 0.55);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      color: #fde68a;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .cloud-log-box {
+      background: rgba(5, 11, 23, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      max-height: 120px;
+      overflow-y: auto;
+      line-height: 1.65;
+    }
+
+    /* Scrollable 12-Month Calendar Styles + Compact Day Icons */
+    .cal-weeks-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .cal-all-months-scroll {
+      max-height: 78vh;
+      overflow-y: auto;
+      padding: 8px 6px 12px 10px;
+      border-radius: 18px;
+      background: rgba(5, 11, 23, 0.78);
+      border: 1.5px solid rgba(245, 185, 53, 0.45);
+      scroll-behavior: smooth;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cal-month-section {
+      background: linear-gradient(180deg, #0b1424 0%, #070e1a 100%);
+      border: 1.5px solid rgba(245, 185, 53, 0.65);
+      border-radius: 22px;
+      padding: 14px 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .cal-month-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+    .cal-month-title-group { display: flex; align-items: baseline; gap: 8px; }
+    .cal-month-ar { color: #f8fafc; font-size: 18px; font-weight: 900; }
+    .cal-month-en { color: #cbd5e1; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; }
+    .cal-month-counters { color: var(--gold); font-size: 12.5px; font-weight: 800; direction: rtl; }
+    .cal-month-jump-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; align-items: center; }
+    .month-jump-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid rgba(245, 185, 53, 0.32);
+      color: var(--text);
+    }
+    .cal-weekday-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+    .cal-weekday-pill {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 10px;
+      padding: 6px 2px;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #e2e8f0;
+    }
+    .cal-week-band { border-radius: 14px; padding: 3px; border: 1px solid transparent; }
+    .cal-cycle-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      background: rgba(7, 17, 36, 0.78);
+      border: 1px solid rgba(245, 185, 53, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .legend-swatch { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .legend-swatch-white { background: #f8fafc; color: #0b1324; border: 1.5px solid #0b1324; }
+    .legend-swatch-black { background: #090d16; color: var(--gold); border: 1.5px solid var(--gold); }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+
+    .cal-day {
+      border-radius: 12px;
+      padding: 5px 3px;
+      text-align: center;
+      font-size: 9px;
+      border: 1.5px solid rgba(148, 163, 184, 0.25);
+      cursor: pointer;
+      min-height: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+      overflow: hidden;
+      position: relative;
+      line-height: 1.1;
+      transition: transform 0.1s ease, box-shadow 0.12s ease;
+    }
+    .cal-day:hover:not(.is-empty) { transform: translateY(-1px); }
+    .cal-day.is-empty { border-style: dashed; opacity: 0.14; cursor: default; background: transparent; min-height: 44px; }
+    .cal-day.is-holiday-day {
+      border: 1.5px solid var(--orange) !important;
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.75);
+    }
+    .cal-day-num { font-size: 12.5px; font-weight: 900; line-height: 1.05; }
+    .cal-day-name { font-size: 8.5px; font-weight: 700; opacity: 0.92; white-space: nowrap; }
+    .cal-cat-pill {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 6px;
+      font-size: 7.5px;
+      font-weight: 800;
+      background: rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 96%;
+    }
+    .holiday-orange-tag {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 5px #fb923c;
+    }
+
+    .holidays-strip {
+      background: rgba(7, 17, 36, 0.72);
+      border: 1px solid rgba(245, 185, 53, 0.35);
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+      font-size: 10.5px;
+    }
+
+    .paint-btn.active-tool { outline: 2px solid #fff; box-shadow: 0 0 12px rgba(245, 185, 53, 0.65); }
+
+    .cal-day.rot-white { background: #f8fafc; color: #09111e; border-color: #e2e8f0; }
+    .cal-day.rot-black { background: #0c121e; color: #f8fafc; border-color: rgba(148, 163, 184, 0.32); }
+
+    .cal-day.is-painted.cat-work { background: #1d4ed8; color: #fff; border-color: #60a5fa; }
+    .cal-day.is-painted.cat-annual { background: #15803d; color: #fff; border-color: #4ade80; }
+    .cal-day.is-painted.cat-absent { background: #b91c1c; color: #fff; border-color: #f87171; }
+    .cal-day.is-painted.cat-overtime { background: #b45309; color: #fff; border-color: #fbbf24; }
+    .cal-day.is-painted.cat-holiday { background: #6d28d9; color: #fff; border-color: #a78bfa; }
+    .cal-day.is-painted.cat-sick { background: #0f766e; color: #fff; border-color: #2dd4bf; }
+
+    .toast {
+      position: fixed;
+      bottom: 46px;
+      left: 20px;
+      z-index: 95;
+      background: #0f2347;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      max-width: 390px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 20, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .credit-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 7px 14px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(243, 246, 252, 0.88);
+      background: rgba(5, 11, 23, 0.94);
+      border-top: 1px solid rgba(245, 185, 53, 0.28);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .sync-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; background: #64748b; }
+    .sync-dot.online { background: #22c55e; }
+    .sync-dot.error { background: #ef4444; }
+
+    @media (max-width: 720px) {
+      .cal-grid { gap: 4px; }
+      .cal-weekday-strip { gap: 4px; }
+      .cal-weekday-pill { font-size: 10px; padding: 5px 1px; }
+      .cal-day { min-height: 44px; padding: 4px 2px; font-size: 8px; border-radius: 10px; }
+      .cal-day-num { font-size: 11px; }
+      .cal-month-ar { font-size: 16px; }
+      .cal-all-months-scroll { max-height: 74vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">N</div>
+      <div>
+        <div style="font-weight:900;font-size:16px;">NACITA Security — فروع 6 أكتوبر</div>
+        <div class="muted">6 فروع • 12 مجموعة • رصيد إجازات 21 يوم • تقويم 2027–2029</div>
+      </div>
+    </div>
+    <div class="row">
+      <span id="cloudStatusPill" class="pill"><span id="cloudStatusDot" class="sync-dot"></span><span id="cloudStatusText">محلي فقط (غير مربوط)</span></span>
+      <button id="btnTestAlarmTop" class="btn-gold" type="button">🔔 اختبار المنبه</button>
+      <button id="btnMuteTop" class="btn-ghost" type="button">🔊 الصوت: مفعّل</button>
+      <button id="btnLogoutTop" class="btn-red hidden" type="button">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3-Gate Auth Screen -->
+    <section id="authSection" class="auth-shell">
+      <div style="text-align:center;">
+        <div class="auth-emblem" aria-hidden="true">
+          <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+            <polygon points="10,16 34,12 28,52 6,48" fill="#16a34a" />
+            <polygon points="37,13 56,16 52,50 33,48" fill="#1d4ed8" />
+            <polygon points="29,20 41,22 38,48 26,46" fill="#0f172a" opacity="0.72" />
+          </svg>
+        </div>
+        <div class="auth-brand-en">NACITA</div>
+        <h1 class="auth-brand-ar">ناسيتا - جميع فروع أكتوبر</h1>
+        <div class="auth-sub-en">Central Security Access Control • Unified Gate</div>
+      </div>
+
+      <div id="gateTabsContainer" class="gate-tabs" role="tablist" aria-label="بوابات الدخول">
+        <button id="gateTabManager" class="gate-tab" type="button" data-gate="manager">
+          <span class="gate-ar">المدير</span>
+          <span class="gate-en">Manager</span>
+        </button>
+        <button id="gateTabSupervisor" class="gate-tab active" type="button" data-gate="supervisor">
+          <span class="gate-ar">المشرف</span>
+          <span class="gate-en">Supervisor</span>
+        </button>
+        <button id="gateTabStaff" class="gate-tab" type="button" data-gate="staff">
+          <span class="gate-ar">الفرد</span>
+          <span class="gate-en">Security</span>
+        </button>
+      </div>
+
+      <div class="active-gate-banner">
+        <div id="activeGateBannerText" class="active-gate-label">البوابة النشطة: المشرف (Supervisor)</div>
+        <div class="row" style="justify-content:center;">
+          <button id="btnOpenBranchPicker" class="btn-ghost" type="button" style="border-radius:999px;padding:6px 14px;font-size:12px;border-color:rgba(245,185,53,0.45);color:var(--gold);">
+            <span id="selectedSupervisorSummary">مراد 2 — المجموعة أ</span>
+          </button>
+        </div>
+      </div>
+
+      <form id="loginForm" novalidate autocomplete="off">
+        <div class="auth-field">
+          <label id="loginUserLabel" for="loginUser">اسم مستخدم المشرف</label>
+          <div class="auth-input-wrap">
+            <input id="loginUser" class="auth-input" type="text" placeholder="أدخل اسم المستخدم" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="auth-field">
+          <label for="loginPass">كلمة المرور</label>
+          <div class="auth-input-wrap">
+            <input id="loginPass" class="auth-input" type="password" placeholder="أدخل كلمة المرور" style="padding-left:44px;" autocomplete="new-password" />
+            <button id="btnTogglePass" class="eye-btn" type="button" aria-label="إظهار أو إخفاء كلمة المرور">👁</button>
+          </div>
+        </div>
+
+        <div id="authErrorBox" class="auth-error hidden" role="alert"></div>
+
+        <button id="btnLoginSubmit" class="btn-auth-submit" type="submit">تسجيل دخول المشرف ←</button>
+        <button id="btnForgotPass" class="btn-forgot-pill" type="button">نسيت كلمة المرور / استعادة المدير</button>
+      </form>
+
+      <div class="auth-leaders">
+        <div class="leader-pill"><span>مدير عام:</span> حاتم عبد الرحمن</div>
+        <div class="leader-pill"><span>نائب المدير:</span> محمد خالد</div>
+      </div>
+    </section>
+
+    <!-- Workspace -->
+    <section id="workspaceSection" class="hidden">
+      <div class="card card-gold">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h2 id="wsTitle" style="margin:0;">لوحة القيادة</h2>
+            <div id="wsSubtitle" class="muted"></div>
+          </div>
+          <div class="row">
+            <button id="btnSaveNowTop" class="btn-teal" type="button">حفظ الآن</button>
+            <span id="saveIndicator" class="pill pill-gold">محفوظ تلقائياً ✓</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Supervisor-Only Tools -->
+      <section id="supervisorStaffAccountsCard" class="card card-gold hidden">
+        <div class="row" style="justify-content:space-between;align-items:center;">
+          <div>
+            <h3 style="margin:0 0 4px;">🪪 إدارة أفراد وحسابات المجموعة</h3>
+            <div class="muted">إضافة/حذف أفراد المجموعة وتعديل الاسم والكود واسم المستخدم وكلمة المرور (صلاحية المشرف).</div>
+          </div>
+          <div class="row">
+            <button id="btnOpenAddStaffModal" class="btn-green" type="button">➕ إضافة فرد أمن</button>
+            <button id="btnOpenSupervisorStaffAccountsModal" class="btn-purple" type="button">إدارة حسابات وأكواد الأفراد</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manager-Only Cloud Sync Status Card -->
+      <section id="managerCloudSummaryCard" class="card card-gold hidden">
+        <div class="row" style="justify-content:space-between;align-items:center;">
+          <div>
+            <h3 style="margin:0 0 4px;">☁️ حالة الربط السحابي (عرض فقط — مقفل للمطور)</h3>
+            <div id="cloudSummaryLine" class="muted">الحالة: متصل/محلي (قراءة فقط) • التعديل مقفل بباسورد المطور.</div>
+          </div>
+          <div class="row">
+            <span id="cloudModeBadge" class="pill pill-gold">وضع الربط: قراءة فقط</span>
+            <button id="btnOpenCloudSettingsModal" class="btn-gold" type="button">🔒 إعدادات الربط السحابي (المطور)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manager-Only Action Cards -->
+      <section id="managerExtraCards" class="grid-3 hidden" style="margin-bottom:14px;">
+        <div class="card card-gold" style="margin-bottom:0;">
+          <div class="row" style="justify-content:space-between;align-items:flex-start;">
+            <div>
+              <h3 style="margin:0 0 6px;">👑 حساب المدير العام</h3>
+              <div class="muted">تعديل اسم المستخدم، كلمة المرور، ورمز الاسترداد السري (Recovery PIN).</div>
+            </div>
+            <span class="pill pill-gold">Manager</span>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button id="btnOpenManagerAccountModal" class="btn-gold" type="button" style="flex:1;">تعديل بيانات المدير العام</button>
+          </div>
+        </div>
+
+        <div class="card card-gold" style="margin-bottom:0;">
+          <div class="row" style="justify-content:space-between;align-items:flex-start;">
+            <div>
+              <h3 style="margin:0 0 6px;">🔐 إدارة حسابات المشرفين</h3>
+              <div class="muted">تعديل اسم المشرف، اسم المستخدم، وكلمة المرور لجميع المشرفين (12 مجموعة).</div>
+            </div>
+            <span class="pill pill-gold">12 مشرف</span>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button id="btnOpenSupervisorAccountsModal" class="btn-purple" type="button" style="flex:1;">تغيير الأسماء والحسابات</button>
+          </div>
+        </div>
+
+        <div class="card card-gold" style="margin-bottom:0;">
+          <div class="row" style="justify-content:space-between;align-items:flex-start;">
+            <div>
+              <h3 style="margin:0 0 6px;">⚙️ الإعدادات العامة للبوابة</h3>
+              <div class="muted">تصدير نسخة احتياطية JSON، استيراد نسخة، أو إعادة ضبط البيانات.</div>
+            </div>
+            <span class="pill pill-gold">المدير العام</span>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button id="btnOpenPortalSettingsModal" class="btn-blue" type="button" style="flex:1;">فتح الإعدادات العامة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Manager Stats & Global Search -->
+      <section id="managerToolsSection" class="hidden">
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="stat-box">
+            <div class="muted">إجمالي الأفراد</div>
+            <div id="statTotalStaff" class="stat-num">84</div>
+          </div>
+          <div class="stat-box">
+            <div class="muted">المجموعات المعزولة</div>
+            <div class="stat-num">12</div>
+          </div>
+          <div class="stat-box">
+            <div class="muted">🔔 طلبات الإجازة المعلقة</div>
+            <div id="statPendingLeaves" class="stat-num">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+            <h3 style="margin:0;">🔎 البحث الشامل عن فرد أمن</h3>
+            <button id="btnClearSearch" class="btn-ghost" type="button">مسح البحث</button>
+          </div>
+          <input id="globalSearchInput" type="text" placeholder="ابحث بالكود، الاسم، اسم المستخدم، أو الفرع..." style="width:100%;" />
+          <div id="globalSearchResults" class="grid-3" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- Pending Leaves Panel -->
+      <section id="pendingLeavesCard" class="card card-gold hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+          <h3 style="margin:0;">🔔 طلبات الإجازة المعلقة <span id="pendingLeavesBadge" class="pill pill-gold">0</span></h3>
+          <div class="row">
+            <span class="muted">يتم حذف الطلب تلقائياً بعد القبول أو الرفض مع خصم/إعادة رصيد 21 يوماً</span>
+            <button id="btnClearScopedLeaves" class="btn-red" type="button">حذف طلبات النطاق</button>
+          </div>
+        </div>
+        <div id="pendingLeavesList" class="grid-2"></div>
+      </section>
+
+      <!-- Staff Self-Service Leave Request -->
+      <section id="staffRequestCard" class="card card-gold hidden">
+        <h3 style="margin:0 0 10px;">إرسال طلب إجازة / غياب / إضافي / مرضي / عطلة رسمية</h3>
+        <form id="staffLeaveForm" class="grid-3">
+          <div>
+            <label class="muted">نوع الطلب</label>
+            <select id="leaveCategoryInput">
+              <option value="annual">🏖️ إجازة سنوية (من رصيد 21 يوم)</option>
+              <option value="absent">⛔ غياب</option>
+              <option value="overtime">⏱️ إضافي</option>
+              <option value="sick">🩺 إجازة مرضية</option>
+              <option value="holiday">🏛️ عطلة رسمية</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">من تاريخ</label>
+            <input id="leaveStartInput" type="date" value="2027-01-10" required />
+          </div>
+          <div>
+            <label class="muted">إلى تاريخ</label>
+            <input id="leaveEndInput" type="date" value="2027-01-11" required />
+          </div>
+          <div style="grid-column:1/-1;">
+            <button class="btn-gold" type="submit">إرسال الطلب للمشرف المختص والمدير العام</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Branch & Group Scope Bar -->
+      <section id="scopeBarCard" class="card hidden">
+        <div class="row" style="justify-content:space-between;">
+          <div class="row">
+            <select id="branchSelect"></select>
+            <select id="groupSelect">
+              <option value="A">المجموعة أ (أسبوع 1)</option>
+              <option value="B">المجموعة ب (أسبوع 2)</option>
+            </select>
+          </div>
+          <div id="scopeSupervisorLabel" class="pill pill-gold"></div>
+        </div>
+      </section>
+
+      <!-- Staff Cards Grid -->
+      <section class="card">
+        <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+          <h3 style="margin:0;">أفراد المجموعة</h3>
+          <span id="staffGridCountBadge" class="pill pill-gold">0 فرد</span>
+        </div>
+        <div id="staffCardsGrid" class="grid-3"></div>
+      </section>
+
+      <!-- Multi-Year Result Calendar Panel (12 Months Scrollable) -->
+      <section id="calendarSection" class="card card-gold hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+          <div>
+            <h3 id="calTitle" style="margin:0;">تقويم النتيجة (جميع الشهور الـ 12)</h3>
+            <div id="calSubtitle" class="muted"></div>
+          </div>
+          <div class="row">
+            <select id="calYearSelect">
+              <option value="2027" selected>2027</option>
+              <option value="2028">2028 (كبيسة - فبراير 29)</option>
+              <option value="2029">2029</option>
+            </select>
+            <button id="btnCloseCalendar" class="btn-red" type="button">إغلاق التقويم</button>
+          </div>
+        </div>
+
+        <div id="calPaintToolbar" class="row" style="margin-bottom:8px;">
+          <span class="muted">أداة التلوين:</span>
+          <button type="button" class="btn-blue paint-btn" data-cat="work">💼 عمل</button>
+          <button type="button" class="btn-green paint-btn active-tool" data-cat="annual">🏖️ إجازة سنوية</button>
+          <button type="button" class="btn-red paint-btn" data-cat="absent">⛔ غياب</button>
+          <button type="button" class="btn-gold paint-btn" data-cat="overtime">⏱️ إضافي</button>
+          <button type="button" class="btn-purple paint-btn" data-cat="holiday">🏛️ عطلة رسمية</button>
+          <button type="button" class="btn-teal paint-btn" data-cat="sick">🩺 مرضي</button>
+          <button type="button" id="btnClearDay" class="btn-ghost paint-btn" data-cat="clear">🧹 مسح اليوم (واسترداد الرصيد)</button>
+          <button type="button" id="btnToggleHolidaysModal" class="btn-ghost" style="border-color:rgba(245,185,53,0.5);color:var(--gold);">📅 العطلات الرسمية (هجري/ميلادي)</button>
+        </div>
+
+        <div id="calMonthJumpBar" class="cal-month-jump-bar" aria-label="انتقال سريع إلى الشهور"></div>
+
+        <div id="calHolidaysStrip" class="holidays-strip"></div>
+        <div id="calCycleLegend" class="cal-cycle-legend">
+          <span style="color:var(--gold);">دورة التناوب (السبت → الجمعة):</span>
+          <span class="legend-swatch legend-swatch-white">⬜ الأسبوع الأبيض: المجموعة أ</span>
+          <span class="legend-swatch legend-swatch-black">⬛ الأسبوع الأسود: المجموعة ب</span>
+          <span class="muted">جميع الشهور الـ 12 معروضة تحت بعض — استخدم عجلة الماوس للتنقل</span>
+        </div>
+        <div id="calReadOnlyBanner" class="muted hidden" style="margin-bottom:8px;">وضع عرض فقط — التعديل متاح للمدير العام أو مشرف المجموعة.</div>
+        <div id="calGrid" class="cal-all-months-scroll"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Developer Password Gate Modal for Cloud Sync -->
+  <div id="devCloudAuthModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--gold);">🔒 قفل إعدادات الربط السحابي</h3>
+        <button id="btnCloseDevCloudAuthModal" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <div class="dev-lock-banner">
+        إعدادات الربط السحابي مقفلة بالكامل. يرجى التوجه إلى المطور <strong>محمود عبد المطلب</strong> لتعديل إعدادات السحابي أو إدخال باسوورد المطور للفتح.
+      </div>
+      <form id="devCloudAuthForm" autocomplete="off">
+        <div class="auth-field">
+          <label for="devCloudPassInput">باسوورد المطور</label>
+          <input id="devCloudPassInput" class="auth-input" type="password" autocomplete="new-password" placeholder="أدخل باسوورد المطور" required />
+        </div>
+        <div id="devCloudAuthError" class="auth-error hidden" role="alert"></div>
+        <button type="submit" class="btn-gold" style="width:100%;">فتح إعدادات الربط السحابي</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cloud Sync Modal -->
+  <div id="cloudSettingsModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0;color:var(--gold);">☁️ إعدادات الربط السحابي (صلاحية المطور)</h3>
+          <div class="muted">إعدادات Firebase Realtime Database / REST URL محفوظة داخل نافذة مستقلة.</div>
+        </div>
+        <button id="btnCloseCloudSettingsModal" class="btn-red" type="button">إغلاق وقفل</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label class="muted">رابط قاعدة البيانات (Database URL)</label>
+          <input id="cloudDbUrlInput" type="url" placeholder="https://nacita-october-portal-default-rtdb.europe-west1.firebasedatabase.app" />
+        </div>
+        <div>
+          <label class="muted">رمز الوصول (Auth Token - اختياري)</label>
+          <input id="cloudAuthTokenInput" type="password" placeholder="اختياري" />
+        </div>
+        <div>
+          <label class="muted">مسار الغرفة (Room Path)</label>
+          <input id="cloudRoomInput" type="text" value="nacita_october_portal" />
+        </div>
+        <div>
+          <label class="muted">فترة المزامنة التلقائية (بالثواني)</label>
+          <input id="cloudPollSecInput" type="number" min="3" max="120" value="25" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:14px;">
+        <button id="btnSaveCloudLink" class="btn-gold" type="button">حفظ وتفعيل الربط</button>
+        <button id="btnTestCloudConnection" class="btn-purple" type="button">اختبار الاتصال</button>
+        <button id="btnSyncNowCloud" class="btn-blue" type="button">سحب الآن</button>
+        <button id="btnPushLocalToCloud" class="btn-teal" type="button">رفع البيانات الحالية</button>
+        <button id="btnClearCloudLink" class="btn-red" type="button">مسح بيانات الربط المحلية</button>
+      </div>
+
+      <div id="cloudLastSyncInfo" class="muted" style="margin-top:10px;">لم تتم مزامنة سحابية بعد.</div>
+      <div id="cloudSyncLog" class="cloud-log-box" style="margin-top:8px;">سجل المزامنة جاهز.</div>
+    </div>
+  </div>
+
+  <!-- Manager Account Modal -->
+  <div id="managerAccountModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--gold);">👑 حساب المدير العام</h3>
+        <button id="btnCloseManagerAccountModal" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <form id="managerAccountForm" class="grid-2" autocomplete="off">
+        <div style="grid-column:1/-1;">
+          <label class="muted">اسم المستخدم</label>
+          <input id="mgrUsernameInput" type="text" autocomplete="off" required />
+        </div>
+        <div>
+          <label class="muted">كلمة المرور الجديدة</label>
+          <input id="mgrPasswordInput" type="password" autocomplete="new-password" required />
+        </div>
+        <div>
+          <label class="muted">رمز الاسترداد السري (Recovery PIN)</label>
+          <input id="mgrRecoveryPinInput" type="text" autocomplete="off" required />
+        </div>
+        <div style="grid-column:1/-1;">
+          <button type="submit" class="btn-gold" style="width:100%;">حفظ بيانات المدير العام</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotPassModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--gold);">استعادة حساب المدير العام</h3>
+        <button id="btnCloseForgotPass" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <form id="recoveryForm" class="grid-2" autocomplete="off">
+        <div style="grid-column:1/-1;">
+          <label class="muted">رمز الاسترداد السري (Recovery PIN)</label>
+          <input id="recoveryPinInput" type="password" autocomplete="new-password" placeholder="أدخل رمز الاسترداد" required />
+        </div>
+        <div>
+          <label class="muted">اسم مستخدم جديد</label>
+          <input id="recoveryNewUserInput" type="text" autocomplete="off" placeholder="manager" required />
+        </div>
+        <div>
+          <label class="muted">كلمة مرور جديدة</label>
+          <input id="recoveryNewPassInput" type="password" autocomplete="new-password" placeholder="كلمة المرور الجديدة" required />
+        </div>
+        <div id="recoveryErrorBox" class="auth-error hidden" style="grid-column:1/-1;"></div>
+        <div style="grid-column:1/-1;">
+          <button type="submit" class="btn-gold" style="width:100%;">تأكيد وإعادة تعيين بيانات المدير</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Branch Picker Modal -->
+  <div id="branchPickerModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;">اختيار الفرع والمجموعة للمشرف</h3>
+        <button id="btnCloseBranchPicker" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <div id="branchPickerGrid" class="grid-2"></div>
+    </div>
+  </div>
+
+  <!-- Holidays Modal -->
+  <div id="holidaysModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--gold);">📅 العطلات الرسمية (الميلادية والهجرية)</h3>
+        <button id="btnCloseHolidaysModal" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <div id="holidaysModalList" class="grid-2"></div>
+    </div>
+  </div>
+
+  <!-- Uniform Modal -->
+  <div id="uniformModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <div>
+          <h3 id="uniformModalTitle" style="margin:0;color:var(--gold);">🧥 اللبس والمقاسات</h3>
+          <div id="uniformModalSubtitle" class="muted"></div>
+        </div>
+        <button id="btnCloseUniformModal" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <form id="uniformForm" class="grid-2">
+        <div>
+          <label class="muted">مقاس القميص</label>
+          <select id="uniShirtSize">
+            <option value="S">S</option><option value="M">M</option><option value="L">L</option>
+            <option value="XL">XL</option><option value="XXL">XXL</option><option value="XXXL">XXXL</option>
+          </select>
+        </div>
+        <div><label class="muted">مقاس البنطلون</label><input id="uniPantsSize" type="text" /></div>
+        <div>
+          <label class="muted">مقاس الجاكيت</label>
+          <select id="uniJacketSize">
+            <option value="S">S</option><option value="M">M</option><option value="L">L</option>
+            <option value="XL">XL</option><option value="XXL">XXL</option><option value="XXXL">XXXL</option>
+          </select>
+        </div>
+        <div><label class="muted">مقاس الحذاء</label><input id="uniShoeSize" type="text" /></div>
+        <div><label class="muted">مقاس الكاب</label><input id="uniCapSize" type="text" /></div>
+        <div>
+          <label class="muted">حالة الاستلام</label>
+          <select id="uniStatus">
+            <option value="full">مستلم بالكامل</option>
+            <option value="partial">استلام جزئي</option>
+            <option value="none">لم يستلم</option>
+          </select>
+        </div>
+        <div style="grid-column:1/-1;"><label class="muted">ملاحظات</label><input id="uniNotes" type="text" /></div>
+        <div style="grid-column:1/-1;" class="row">
+          <button id="btnSaveUniform" class="btn-gold" type="submit" style="flex:1;">حفظ ومزامنة اللبس والمقاسات</button>
+          <span id="uniformReadOnlyNotice" class="muted hidden">عرض فقط.</span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Supervisor Staff Accounts Modal -->
+  <div id="supervisorStaffAccountsModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:780px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <div>
+          <h3 style="margin:0;color:var(--gold);">🪪 إدارة حسابات وأكواد أفراد المجموعة</h3>
+          <div class="muted">تعديل الاسم والكود واسم المستخدم وكلمة المرور لأفراد مجموعتك فقط.</div>
+        </div>
+        <button id="btnCloseSupervisorStaffAccountsModal" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <div id="supervisorStaffAccountsList" class="grid-2"></div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end;">
+        <button id="btnSaveSupervisorStaffAccounts" class="btn-gold" type="button">حفظ ومزامنة حسابات الأفراد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Staff Modal -->
+  <div id="addStaffModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--gold);">➕ إضافة فرد أمن جديد</h3>
+        <button id="btnCloseAddStaffModal" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <form id="addStaffForm" class="grid-2">
+        <div style="grid-column:1/-1;"><label class="muted">الاسم الكامل</label><input id="newStaffNameInput" type="text" required /></div>
+        <div><label class="muted">الكود</label><input id="newStaffCodeInput" type="text" required /></div>
+        <div><label class="muted">اسم المستخدم</label><input id="newStaffUsernameInput" type="text" required /></div>
+        <div><label class="muted">كلمة المرور</label><input id="newStaffPasswordInput" type="text" value="1234" required /></div>
+        <div>
+          <label class="muted">مقاس القميص</label>
+          <select id="newStaffShirtInput">
+            <option value="S">S</option><option value="M">M</option><option value="L" selected>L</option>
+            <option value="XL">XL</option><option value="XXL">XXL</option><option value="XXXL">XXXL</option>
+          </select>
+        </div>
+        <div><label class="muted">مقاس البنطلون</label><input id="newStaffPantsInput" type="text" value="34" /></div>
+        <div><label class="muted">مقاس الحذاء</label><input id="newStaffShoeInput" type="text" value="43" /></div>
+        <div style="grid-column:1/-1;"><button class="btn-green" type="submit" style="width:100%;">إضافة وحفظ في المجموعة</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Staff Modal -->
+  <div id="deleteStaffModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:460px;">
+      <h3 style="margin:0 0 10px;color:#fca5a5;">🗑️ حذف فرد أمن من المجموعة</h3>
+      <p id="deleteStaffMessage" class="muted" style="line-height:1.7;"></p>
+      <div class="row" style="justify-content:flex-end;">
+        <button id="btnCancelDeleteStaff" class="btn-ghost" type="button">تراجع</button>
+        <button id="btnConfirmDeleteStaff" class="btn-red" type="button">تأكيد الحذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Supervisor Accounts Modal -->
+  <div id="supervisorAccountsModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:780px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--gold);">🔐 إدارة حسابات المشرفين</h3>
+        <button id="btnCloseSupervisorAccountsModal" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <div id="supervisorAccountsList" class="grid-2"></div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end;">
+        <button id="btnSaveSupervisorAccounts" class="btn-gold" type="button">حفظ ومزامنة حسابات المشرفين</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portal Settings Modal -->
+  <div id="portalSettingsModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px;">
+        <h3 style="margin:0;color:var(--gold);">⚙️ الإعدادات العامة للبوابة</h3>
+        <button id="btnClosePortalSettingsModal" class="btn-red" type="button">إغلاق</button>
+      </div>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label class="muted">فترة المزامنة الافتراضية (ثواني)</label>
+          <input id="portalDefaultPollInput" type="number" min="3" max="120" value="25" />
+        </div>
+      </div>
+      <div class="row">
+        <button id="btnExportJsonBackup" class="btn-teal" type="button">تصدير نسخة احتياطية JSON</button>
+        <button id="btnImportJsonTrigger" class="btn-blue" type="button">استيراد نسخة JSON</button>
+        <input id="importJsonFileInput" type="file" accept="application/json" class="hidden" />
+        <button id="btnResetDemoData" class="btn-red" type="button">إعادة ضبط البيانات</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="portalCreditBar" class="credit-footer">تصميم وتطوير: محمود عبد المطلب أمين</div>
+
+  <script>
+    (function () {
+      const BRANCHES = [
+        { id: "m2", name: "مراد 2", supervisorA: "مشرف مراد 2 - أ", supervisorB: "مشرف مراد 2 - ب" },
+        { id: "m1", name: "مراد 1", supervisorA: "مشرف مراد 1 - أ", supervisorB: "مشرف مراد 1 - ب" },
+        { id: "z28", name: "Z28", supervisorA: "مشرف Z28 - أ", supervisorB: "مشرف Z28 - ب" },
+        { id: "e2", name: "E2", supervisorA: "مشرف E2 - أ", supervisorB: "مشرف E2 - ب" },
+        { id: "sm", name: "سان مارك", supervisorA: "مشرف سان مارك - أ", supervisorB: "مشرف سان مارك - ب" },
+        { id: "intl", name: "الدولية", supervisorA: "مشرف الدولية - أ", supervisorB: "مشرف الدولية - ب" }
+      ];
+
+      const ANNUAL_BALANCE_DEFAULT = 21;
+      const STORAGE_KEY = "NACITA_PORTAL_STATE_V2";
+      const CLOUD_CFG_KEY = "NACITA_CLOUD_CFG_V1";
+      const DEV_CLOUD_HASH_KEY = "NACITA_DEV_CLOUD_HASH_V1";
+      const DEFAULT_DEV_CLOUD_PASS = "7878981111";
+      const DEFAULT_CLOUD_URL = "https://nacita-october-portal-default-rtdb.europe-west1.firebasedatabase.app";
+      const CHANNEL_NAME = "NACITA_PORTAL_SYNC_CHANNEL";
+
+      const bc = (() => {
+        try { return ("BroadcastChannel" in window) ? new BroadcastChannel(CHANNEL_NAME) : null; }
+        catch { return null; }
+      })();
+
+      const MONTH_NAMES = [
+        "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+        "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+      ];
+      const MONTH_SHORT_EN = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+      ];
+      const SHORT_SAT_TO_FRI_NAMES = ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+      const WEEKDAY_STRIP_LABELS = ["الس", "الأح", "الإ", "الث", "الأ", "الخ", "الج"];
+      const HIJRI_MONTH_NAMES = [
+        "محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة",
+        "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"
+      ];
+
+      const OFFICIAL_HOLIDAYS = [
+        { date: "2027-01-01", title: "رأس السنة الميلادية", hijri: "23 رجب 1448 هـ" },
+        { date: "2027-01-07", title: "عيد الميلاد المجيد", hijri: "29 رجب 1448 هـ" },
+        { date: "2027-01-25", title: "ثورة 25 يناير / عيد الشرطة", hijri: "17 شعبان 1448 هـ" },
+        { date: "2027-03-10", title: "عيد الفطر المبارك (اليوم 1)", hijri: "1 شوال 1448 هـ" },
+        { date: "2027-03-11", title: "عيد الفطر المبارك (اليوم 2)", hijri: "2 شوال 1448 هـ" },
+        { date: "2027-03-12", title: "عيد الفطر المبارك (اليوم 3)", hijri: "3 شوال 1448 هـ" },
+        { date: "2027-04-25", title: "عيد تحرير سيناء", hijri: "17 ذو القعدة 1448 هـ" },
+        { date: "2027-05-01", title: "عيد العمال", hijri: "23 ذو القعدة 1448 هـ" },
+        { date: "2027-05-17", title: "وقفة عرفات وعيد الأضحى", hijri: "10 ذو الحجة 1448 هـ" },
+        { date: "2027-06-07", title: "رأس السنة الهجرية (تقديري)", hijri: "1 محرم 1449 هـ" },
+        { date: "2027-06-30", title: "ثورة 30 يونيو", hijri: "24 محرم 1449 هـ" },
+        { date: "2027-07-23", title: "ثورة 23 يوليو", hijri: "18 صفر 1449 هـ" },
+        { date: "2027-10-06", title: "عيد القوات المسلحة", hijri: "4 ربيع الآخر 1449 هـ" },
+        { date: "2028-01-01", title: "رأس السنة الميلادية", hijri: "3 رمضان 1449 هـ" },
+        { date: "2028-01-07", title: "عيد الميلاد المجيد", hijri: "9 رمضان 1449 هـ" },
+        { date: "2028-01-25", title: "ثورة 25 يناير / عيد الشرطة", hijri: "27 رمضان 1449 هـ" },
+        { date: "2028-10-06", title: "عيد القوات المسلحة", hijri: "15 جمادى الآخرة 1450 هـ" },
+        { date: "2029-01-01", title: "رأس السنة الميلادية", hijri: "15 شعبان 1450 هـ" },
+        { date: "2029-01-07", title: "عيد الميلاد المجيد", hijri: "21 شعبان 1450 هـ" },
+        { date: "2029-10-06", title: "عيد القوات المسلحة", hijri: "26 جمادى الآخرة 1451 هـ" }
+      ];
+
+      function getHolidayForIso(iso) {
+        return OFFICIAL_HOLIDAYS.find(h => h.date === iso) || null;
+      }
+
+      function isLeapYear(year) {
+        return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+      }
+
+      function escapeHtmlAttr(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      function createDefaultUniform(index = 1) {
+        const sizes = ["M", "L", "XL", "L", "XXL", "M", "L"];
+        const pants = ["32", "34", "36", "34", "38", "32", "36"];
+        const shoes = ["42", "43", "44", "43", "45", "42", "44"];
+        const idx = (index - 1) % sizes.length;
+        return {
+          shirtSize: sizes[idx], pantsSize: pants[idx], jacketSize: sizes[idx],
+          shoeSize: shoes[idx], capSize: "Standard", uniformStatus: "full", uniformNotes: ""
+        };
+      }
+
+      function buildInitialStaff() {
+        const staff = [];
+        for (const b of BRANCHES) {
+          for (const grp of ["A", "B"]) {
+            const gNum = grp === "A" ? 1 : 2;
+            for (let i = 1; i <= 7; i++) {
+              staff.push({
+                id: `${b.id}_${gNum}_${i}`,
+                code: `${b.id}-${gNum}-0${i}`,
+                username: `staff_${b.id}_${gNum}_${i}`,
+                password: "1234",
+                name: `فرد ${i} - ${b.name} (م${gNum})`,
+                branchId: b.id, branchName: b.name, group: grp,
+                annualBalance: ANNUAL_BALANCE_DEFAULT,
+                leaveLedger: [],
+                calendar: {},
+                uniform: createDefaultUniform(i)
+              });
+            }
+          }
+        }
+        return staff;
+      }
+
+      function normalizeStaffList(rawStaff) {
+        if (!Array.isArray(rawStaff) || rawStaff.length === 0) return buildInitialStaff();
+        return rawStaff.map((st, idx) => {
+          const defUni = createDefaultUniform(idx + 1);
+          const u = st.uniform && typeof st.uniform === "object" ? st.uniform : {};
+          return {
+            ...st,
+            code: String(st.code || st.id || `s-${idx + 1}`).trim(),
+            username: String(st.username || `staff_${idx + 1}`).trim().toLowerCase(),
+            password: String(st.password || "1234").trim(),
+            annualBalance: typeof st.annualBalance === "number" ? st.annualBalance : ANNUAL_BALANCE_DEFAULT,
+            leaveLedger: Array.isArray(st.leaveLedger) ? st.leaveLedger : [],
+            calendar: st.calendar && typeof st.calendar === "object" ? st.calendar : {},
+            uniform: {
+              shirtSize: String(u.shirtSize || defUni.shirtSize),
+              pantsSize: String(u.pantsSize || defUni.pantsSize),
+              jacketSize: String(u.jacketSize || defUni.jacketSize),
+              shoeSize: String(u.shoeSize || defUni.shoeSize),
+              capSize: String(u.capSize || defUni.capSize),
+              uniformStatus: ["full", "partial", "none"].includes(u.uniformStatus) ? u.uniformStatus : defUni.uniformStatus,
+              uniformNotes: String(u.uniformNotes || "")
+            }
+          };
+        });
+      }
+
+      function createDefaultSupervisorAccounts() {
+        const accounts = {};
+        for (const b of BRANCHES) {
+          for (const grp of ["A", "B"]) {
+            const key = `${b.id}_${grp}`;
+            const defaultLabel = grp === "A" ? b.supervisorA : b.supervisorB;
+            accounts[key] = {
+              key, branchId: b.id, branchName: b.name, group: grp,
+              label: defaultLabel,
+              supervisorName: defaultLabel,
+              username: `sup_${b.id}_${grp.toLowerCase()}`,
+              password: "1234"
+            };
+          }
+        }
+        return accounts;
+      }
+
+      function normalizeSupervisorAccounts(rawAccounts) {
+        const defaults = createDefaultSupervisorAccounts();
+        if (!rawAccounts || typeof rawAccounts !== "object") return defaults;
+        const merged = {};
+        for (const key of Object.keys(defaults)) {
+          const cur = rawAccounts[key] || {};
+          const supervisorName = String(cur.supervisorName || cur.label || defaults[key].supervisorName).trim() || defaults[key].supervisorName;
+          merged[key] = {
+            ...defaults[key],
+            label: supervisorName,
+            supervisorName,
+            username: String(cur.username || defaults[key].username).trim().toLowerCase(),
+            password: String(cur.password || defaults[key].password).trim()
+          };
+        }
+        return merged;
+      }
+
+      function normalizeManagerAccount(raw) {
+        const cur = raw && typeof raw === "object" ? raw : {};
+        return {
+          username: String(cur.username || "manager").trim().toLowerCase() || "manager",
+          password: String(cur.password || "1234").trim() || "1234",
+          recoveryPin: String(cur.recoveryPin || "202700").trim() || "202700"
+        };
+      }
+
+      function createDefaultState() {
+        return {
+          updatedAt: Date.now(),
+          managerAccount: normalizeManagerAccount(null),
+          staff: buildInitialStaff(),
+          leaveRequests: [],
+          supervisorAccounts: createDefaultSupervisorAccounts()
+        };
+      }
+
+      function safeStorageGet(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+      }
+      function safeStorageSet(key, val) {
+        try { localStorage.setItem(key, val); } catch {}
+      }
+
+      function loadCloudConfig() {
+        try {
+          const raw = safeStorageGet(CLOUD_CFG_KEY);
+          if (!raw) return { url: DEFAULT_CLOUD_URL, token: "", room: "nacita_october_portal", pollSec: 25, enabled: true };
+          const p = JSON.parse(raw);
+          const url = (p.url || DEFAULT_CLOUD_URL).trim();
+          return {
+            url,
+            token: (p.token || "").trim(),
+            room: (p.room || "nacita_october_portal").trim() || "nacita_october_portal",
+            pollSec: Math.max(3, Math.min(120, Number(p.pollSec) || 25)),
+            enabled: p.enabled !== undefined ? Boolean(p.enabled && url) : Boolean(url)
+          };
+        } catch {
+          return { url: DEFAULT_CLOUD_URL, token: "", room: "nacita_october_portal", pollSec: 25, enabled: true };
+        }
+      }
+
+      function saveCloudConfig(cfg) {
+        safeStorageSet(CLOUD_CFG_KEY, JSON.stringify(cfg));
+      }
+
+      function loadLocalState() {
+        try {
+          const raw = safeStorageGet(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const p = JSON.parse(raw);
+          if (!Array.isArray(p.staff) || p.staff.length === 0) return createDefaultState();
+          return {
+            updatedAt: Number(p.updatedAt) || Date.now(),
+            managerAccount: normalizeManagerAccount(p.managerAccount),
+            staff: normalizeStaffList(p.staff),
+            leaveRequests: Array.isArray(p.leaveRequests) ? p.leaveRequests : [],
+            supervisorAccounts: normalizeSupervisorAccounts(p.supervisorAccounts)
+          };
+        } catch {
+          return createDefaultState();
+        }
+      }
+
+      let cloudCfg = loadCloudConfig();
+      let appState = loadLocalState();
+      let session = null;
+      let currentGate = "supervisor";
+      let selectedBranchId = "m2";
+      let selectedGroup = "A";
+      let activeStaffId = null;
+      let activeUniformStaffId = null;
+      let pendingDeleteStaffId = null;
+      let activePaintCat = "annual";
+      let soundMuted = false;
+      let cloudTimer = null;
+      let cloudLogs = [];
+      let devCloudUnlocked = false;
+      let lastGateSwitchTs = 0;
+
+      async function sha256Hex(text) {
+        try {
+          if (!window.crypto || !window.crypto.subtle) return String(text);
+          const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        } catch {
+          return String(text);
+        }
+      }
+
+      async function getExpectedDevHash() {
+        const stored = safeStorageGet(DEV_CLOUD_HASH_KEY);
+        if (stored) return stored;
+        const defHash = await sha256Hex(DEFAULT_DEV_CLOUD_PASS);
+        safeStorageSet(DEV_CLOUD_HASH_KEY, defHash);
+        return defHash;
+      }
+
+      function lockCloudSettingsModal() {
+        devCloudUnlocked = false;
+        document.getElementById("cloudSettingsModal").classList.add("hidden");
+      }
+
+      function openDevCloudAuthModal() {
+        devCloudUnlocked = false;
+        document.getElementById("devCloudPassInput").value = "";
+        const errBox = document.getElementById("devCloudAuthError");
+        errBox.textContent = "";
+        errBox.classList.add("hidden");
+        document.getElementById("devCloudAuthModal").classList.remove("hidden");
+      }
+
+      function appendCloudLog(msg) {
+        const line = `[${new Date().toLocaleTimeString("ar-EG")}] ${msg}`;
+        cloudLogs = [line, ...cloudLogs].slice(0, 12);
+        const box = document.getElementById("cloudSyncLog");
+        if (box) box.innerHTML = cloudLogs.map(x => `<div>${x}</div>`).join("");
+      }
+
+      function getSupervisorDisplayName(branchId, group) {
+        const b = BRANCHES.find(x => x.id === branchId) || BRANCHES[0];
+        const fallback = group === "A" ? b.supervisorA : b.supervisorB;
+        const acc = appState?.supervisorAccounts?.[`${branchId}_${group}`];
+        return (acc && (acc.supervisorName || acc.label)) || fallback;
+      }
+
+      function setAuthError(msg) {
+        const box = document.getElementById("authErrorBox");
+        if (!box) return;
+        if (!msg) {
+          box.textContent = "";
+          box.classList.add("hidden");
+        } else {
+          box.textContent = msg;
+          box.classList.remove("hidden");
+        }
+      }
+
+      function showToast(msg) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(() => { try { el.remove(); } catch {} }, 3500);
+      }
+
+      function playBellAlarm() {
+        if (soundMuted) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          [880, 1174.66, 880].forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = f;
+            const t0 = ctx.currentTime + idx * 0.18;
+            gain.gain.setValueAtTime(0.001, t0);
+            gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.38);
+          });
+        } catch {}
+      }
+
+      function isRequestInSessionScope(req) {
+        if (!session || !req) return false;
+        if (session.role === "manager") return true;
+        if (session.role === "supervisor") return req.branchId === session.branchId && req.group === session.group;
+        return false;
+      }
+
+      function notifyNewLeaveRequests(prevPendingIds) {
+        if (!session || (session.role !== "manager" && session.role !== "supervisor")) return;
+        const newly = (appState.leaveRequests || []).filter(
+          r => r.status === "pending" && !prevPendingIds.includes(r.id) && isRequestInSessionScope(r)
+        );
+        if (newly.length > 0) {
+          playBellAlarm();
+          const first = newly[0];
+          showToast(`🔔 إشعار طلب إجازة جديد من ${first.staffName} (${first.branchName})`);
+        }
+      }
+
+      function saveLocalState(broadcast = true) {
+        appState.updatedAt = Date.now();
+        safeStorageSet(STORAGE_KEY, JSON.stringify(appState));
+        const ind = document.getElementById("saveIndicator");
+        if (ind) ind.textContent = "محفوظ تلقائياً ✓";
+        if (broadcast && bc) {
+          try { bc.postMessage({ type: "STATE_UPDATE", state: appState }); } catch {}
+        }
+      }
+
+      function buildCloudEndpoint() {
+        const base = cloudCfg.url.replace(/\/+$/, "");
+        const room = encodeURIComponent(cloudCfg.room || "nacita_october_portal");
+        const tokenParam = cloudCfg.token ? `?auth=${encodeURIComponent(cloudCfg.token)}` : "";
+        return `${base}/portals/${room}.json${tokenParam}`;
+      }
+
+      function setCloudStatus(mode, text) {
+        const dot = document.getElementById("cloudStatusDot");
+        const txt = document.getElementById("cloudStatusText");
+        const badge = document.getElementById("cloudModeBadge");
+        const summary = document.getElementById("cloudSummaryLine");
+        if (dot) dot.className = "sync-dot" + (mode === "online" ? " online" : mode === "error" ? " error" : "");
+        if (txt) txt.textContent = text;
+        if (badge) badge.textContent = `وضع الربط: ${text}`;
+        if (summary) {
+          const roomLabel = cloudCfg.enabled && cloudCfg.url ? `الغرفة: ${cloudCfg.room} • كل ${cloudCfg.pollSec}ث` : "محلي فقط (غير مربوط)";
+          const infoText = document.getElementById("cloudLastSyncInfo")?.textContent || "لم تتم مزامنة سحابية بعد.";
+          summary.textContent = `${roomLabel} • ${infoText}`;
+        }
+      }
+
+      async function pushStateToCloud(silent = false) {
+        if (!cloudCfg.enabled || !cloudCfg.url) {
+          if (!silent) showToast("الربط السحابي غير مفعّل (محلي فقط).");
+          return false;
+        }
+        try {
+          const res = await fetch(buildCloudEndpoint(), {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(appState)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const ts = new Date().toLocaleTimeString("ar-EG");
+          document.getElementById("cloudLastSyncInfo").textContent = `آخر رفع/مزامنة ناجحة: ${ts}`;
+          appendCloudLog(`رفع البيانات للسحابة بنجاح (${cloudCfg.room}).`);
+          setCloudStatus("online", "متصل بالسحابة");
+          if (!silent) showToast("تم رفع البيانات وتحديث كل الأجهزة.");
+          return true;
+        } catch (err) {
+          document.getElementById("cloudLastSyncInfo").textContent = `تعذر الاتصال السحابي: ${err.message}`;
+          appendCloudLog(`خطأ في الرفع: ${err.message}`);
+          setCloudStatus("error", "خطأ في الاتصال السحابي");
+          if (!silent) showToast("تعذر رفع البيانات للسحابة.");
+          return false;
+        }
+      }
+
+      async function pullStateFromCloud(silent = true) {
+        if (!cloudCfg.enabled || !cloudCfg.url) return false;
+        try {
+          const res = await fetch(buildCloudEndpoint(), { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const remote = await res.json();
+          if (remote && Array.isArray(remote.staff)) {
+            const remoteTs = Number(remote.updatedAt) || 0;
+            const localTs = Number(appState.updatedAt) || 0;
+            if (remoteTs > localTs) {
+              const prevPendingIds = (appState.leaveRequests || []).filter(r => r.status === "pending").map(r => r.id);
+              appState = {
+                updatedAt: remoteTs,
+                managerAccount: normalizeManagerAccount(remote.managerAccount),
+                staff: normalizeStaffList(remote.staff),
+                leaveRequests: Array.isArray(remote.leaveRequests) ? remote.leaveRequests : [],
+                supervisorAccounts: normalizeSupervisorAccounts(remote.supervisorAccounts)
+              };
+              safeStorageSet(STORAGE_KEY, JSON.stringify(appState));
+              notifyNewLeaveRequests(prevPendingIds);
+              renderAll();
+            }
+          }
+          const ts = new Date().toLocaleTimeString("ar-EG");
+          document.getElementById("cloudLastSyncInfo").textContent = `آخر مزامنة ناجحة: ${ts}`;
+          appendCloudLog(`سحب البيانات من السحابة بنجاح (${cloudCfg.room}).`);
+          setCloudStatus("online", "متصل بالسحابة");
+          if (!silent) showToast("تمت مزامنة أحدث البيانات من السحابة.");
+          return true;
+        } catch (err) {
+          document.getElementById("cloudLastSyncInfo").textContent = `تعذر السحب من السحابة: ${err.message}`;
+          appendCloudLog(`خطأ في السحب: ${err.message}`);
+          setCloudStatus("error", "خطأ في الاتصال السحابي");
+          return false;
+        }
+      }
+
+      function restartCloudPolling() {
+        if (cloudTimer) { clearInterval(cloudTimer); cloudTimer = null; }
+        if (!cloudCfg.enabled || !cloudCfg.url) {
+          setCloudStatus("offline", "محلي فقط (غير مربوط)");
+          return;
+        }
+        setCloudStatus("online", "جاري الربط...");
+        pullStateFromCloud(true).catch(() => {});
+        cloudTimer = setInterval(() => { pullStateFromCloud(true).catch(() => {}); }, (cloudCfg.pollSec || 25) * 1000);
+      }
+
+      function getCategoryMeta(cat) {
+        return {
+          work: { icon: "💼", label: "عمل", short: "عمل" },
+          annual: { icon: "🏖️", label: "إجازة سنوية", short: "سنوية" },
+          absent: { icon: "⛔", label: "غياب", short: "غياب" },
+          overtime: { icon: "⏱️", label: "إضافي", short: "إضافي" },
+          holiday: { icon: "🏛️", label: "عطلة رسمية", short: "عطلة" },
+          sick: { icon: "🩺", label: "مرضي", short: "مرضي" },
+          clear: { icon: "🧹", label: "مسح اليوم", short: "مسح" }
+        }[cat] || { icon: "•", label: cat, short: cat };
+      }
+
+      function canEditUniform(staff) {
+        if (!session || !staff) return false;
+        if (session.role === "manager") return true;
+        if (session.role === "supervisor") return staff.branchId === session.branchId && staff.group === session.group;
+        return false;
+      }
+
+      function canEditCalendar(staff = null) {
+        if (!session) return false;
+        if (session.role === "manager") return true;
+        if (session.role === "supervisor" && staff) return staff.branchId === session.branchId && staff.group === session.group;
+        return false;
+      }
+
+      function canDecideLeave(req) {
+        if (!session || !req) return false;
+        if (session.role === "manager") return true;
+        if (session.role === "supervisor") return req.branchId === session.branchId && req.group === session.group;
+        return false;
+      }
+
+      function computeCounters(staff) {
+        const counters = { annual: 0, absent: 0, holiday: 0, sick: 0, overtime: 0, holidayWorkBonus: 0 };
+        const cal = staff.calendar || {};
+        Object.entries(cal).forEach(([iso, cat]) => {
+          if (counters[cat] !== undefined) counters[cat] += 1;
+          const isHoliday = Boolean(getHolidayForIso(iso)) || cat === "holiday";
+          if (isHoliday && cat === "work") {
+            counters.holidayWorkBonus += 1;
+            counters.overtime += 1;
+          }
+        });
+        return counters;
+      }
+
+      function enumerateDates(startStr, endStr) {
+        const start = new Date(`${startStr}T00:00:00`);
+        const end = new Date(`${endStr}T00:00:00`);
+        if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return [];
+        const from = start <= end ? start : end;
+        const to = start <= end ? end : start;
+        const list = [];
+        const cur = new Date(from);
+        while (cur <= to) {
+          list.push(cur.toISOString().slice(0, 10));
+          cur.setDate(cur.getDate() + 1);
+        }
+        return list;
+      }
+
+      function applyLeaveApproval(staff, req) {
+        const dates = enumerateDates(req.startDate, req.endDate);
+        staff.calendar = staff.calendar || {};
+        staff.leaveLedger = Array.isArray(staff.leaveLedger) ? staff.leaveLedger : [];
+        let deductedAnnual = 0;
+        dates.forEach(iso => {
+          const prevCat = staff.calendar[iso];
+          staff.calendar[iso] = req.category;
+          if (req.category === "annual" && prevCat !== "annual") {
+            staff.annualBalance = (typeof staff.annualBalance === "number" ? staff.annualBalance : ANNUAL_BALANCE_DEFAULT) - 1;
+            deductedAnnual += 1;
+          }
+        });
+        staff.leaveLedger.unshift({
+          id: `led_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          type: "deduct",
+          category: req.category,
+          datesCount: dates.length,
+          deductedAnnual,
+          note: `اعتماد طلب ${req.startDate} → ${req.endDate}`,
+          at: new Date().toLocaleString("ar-EG")
+        });
+      }
+
+      function clearCalendarDayWithRefund(staff, iso) {
+        staff.calendar = staff.calendar || {};
+        staff.leaveLedger = Array.isArray(staff.leaveLedger) ? staff.leaveLedger : [];
+        const prevCat = staff.calendar[iso];
+        delete staff.calendar[iso];
+        if (prevCat === "annual") {
+          staff.annualBalance = (typeof staff.annualBalance === "number" ? staff.annualBalance : ANNUAL_BALANCE_DEFAULT) + 1;
+          staff.leaveLedger.unshift({
+            id: `led_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            type: "refund",
+            category: "annual",
+            datesCount: 1,
+            deductedAnnual: -1,
+            note: `استرداد رصيد إجازة سنوية لمسح ${iso}`,
+            at: new Date().toLocaleString("ar-EG")
+          });
+          return true;
+        }
+        return false;
+      }
+
+      function openBranchPickerModal() {
+        const grid = document.getElementById("branchPickerGrid");
+        grid.innerHTML = "";
+        const accs = normalizeSupervisorAccounts(appState.supervisorAccounts);
+        BRANCHES.forEach(b => {
+          ["A", "B"].forEach(grp => {
+            const acc = accs[`${b.id}_${grp}`];
+            const supName = acc ? (acc.supervisorName || acc.label) : (grp === "A" ? b.supervisorA : b.supervisorB);
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "staff-card";
+            btn.style.textAlign = "right";
+            btn.innerHTML = `
+              <div style="font-weight:900;color:var(--gold);">${b.name} — ${grp === "A" ? "المجموعة أ (أسبوع 1)" : "المجموعة ب (أسبوع 2)"}</div>
+              <div class="muted">المشرف: ${supName} • (${acc.username})</div>
+            `;
+            btn.onclick = () => {
+              selectedBranchId = b.id;
+              selectedGroup = grp;
+              currentGate = "supervisor";
+              switchGate("supervisor", false);
+              document.getElementById("branchPickerModal").classList.add("hidden");
+            };
+            grid.appendChild(btn);
+          });
+        });
+        document.getElementById("branchPickerModal").classList.remove("hidden");
+      }
+
+      function switchGate(gate, openPicker = false) {
+        currentGate = ["manager", "supervisor", "staff"].includes(gate) ? gate : "supervisor";
+        setAuthError("");
+        document.querySelectorAll(".gate-tab").forEach(tab => {
+          const isMatch = tab.getAttribute("data-gate") === currentGate;
+          tab.classList.toggle("active", isMatch);
+          tab.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+
+        const banner = document.getElementById("activeGateBannerText");
+        const label = document.getElementById("loginUserLabel");
+        const input = document.getElementById("loginUser");
+        const passInput = document.getElementById("loginPass");
+        const submit = document.getElementById("btnLoginSubmit");
+        const pickerBtn = document.getElementById("btnOpenBranchPicker");
+        const hint = document.getElementById("gateDemoHint");
+
+        if (input) input.value = "";
+        if (passInput) passInput.value = "";
+
+        if (currentGate === "manager") {
+          if (banner) banner.textContent = "البوابة النشطة: المدير العام (Manager)";
+          if (label) label.textContent = "اسم مستخدم المدير العام";
+          if (input) input.placeholder = "أدخل اسم مستخدم المدير";
+          if (submit) submit.textContent = "تسجيل دخول المدير العام ←";
+          if (pickerBtn) pickerBtn.classList.add("hidden");
+        } else if (currentGate === "supervisor") {
+          const supName = getSupervisorDisplayName(selectedBranchId, selectedGroup);
+          const bName = (BRANCHES.find(x => x.id === selectedBranchId) || BRANCHES[0]).name;
+          if (banner) banner.textContent = `البوابة النشطة: المشرف (Supervisor) — ${supName}`;
+          if (label) label.textContent = "اسم مستخدم المشرف";
+          if (input) input.placeholder = "أدخل اسم مستخدم المشرف";
+          if (submit) submit.textContent = "تسجيل دخول المشرف ←";
+          if (pickerBtn) pickerBtn.classList.remove("hidden");
+          const sumEl = document.getElementById("selectedSupervisorSummary");
+          if (sumEl) sumEl.textContent = `${bName} — ${selectedGroup === "A" ? "المجموعة أ" : "المجموعة ب"} • ${supName}`;
+        } else {
+          if (banner) banner.textContent = "البوابة النشطة: فرد الأمن (Security)";
+          if (label) label.textContent = "اسم مستخدم أو كود الفرد";
+          if (input) input.placeholder = "أدخل اسم المستخدم أو الكود";
+          if (submit) submit.textContent = "تسجيل دخول الفرد ←";
+          if (pickerBtn) pickerBtn.classList.add("hidden");
+        }
+
+        if (currentGate === "supervisor" && openPicker) {
+          openBranchPickerModal();
+        }
+      }
+
+      function performLogin() {
+        setAuthError("");
+        const rawUser = (document.getElementById("loginUser").value || "").trim().toLowerCase();
+        const rawPass = (document.getElementById("loginPass").value || "").trim();
+
+        if (!rawUser || !rawPass) {
+          setAuthError("يرجى إدخال اسم المستخدم وكلمة المرور.");
+          return;
+        }
+
+        if (currentGate === "manager") {
+          const mgr = normalizeManagerAccount(appState.managerAccount);
+          if (rawUser !== mgr.username || rawPass !== mgr.password) {
+            setAuthError("بيانات دخول المدير العام غير صحيحة.");
+            return;
+          }
+          session = { role: "manager", username: mgr.username };
+        } else if (currentGate === "supervisor") {
+          const supAccounts = normalizeSupervisorAccounts(appState.supervisorAccounts);
+          const matched = Object.values(supAccounts).find(a => a.username.toLowerCase() === rawUser && a.password === rawPass);
+          if (!matched) {
+            setAuthError("بيانات دخول المشرف غير صحيحة.");
+            return;
+          }
+          selectedBranchId = matched.branchId;
+          selectedGroup = matched.group;
+          session = { role: "supervisor", username: matched.username, branchId: matched.branchId, group: matched.group };
+        } else {
+          const found = appState.staff.find(
+            s => (s.username.toLowerCase() === rawUser || s.code.toLowerCase() === rawUser) && s.password === rawPass
+          );
+          if (!found) {
+            setAuthError("بيانات دخول فرد الأمن غير صحيحة.");
+            return;
+          }
+          selectedBranchId = found.branchId;
+          selectedGroup = found.group;
+          session = { role: "staff", staffId: found.id, username: found.username, branchId: found.branchId, group: found.group };
+        }
+
+        renderAll();
+        const pendingCount = (appState.leaveRequests || []).filter(r => r.status === "pending" && isRequestInSessionScope(r)).length;
+        if (pendingCount > 0) {
+          playBellAlarm();
+          showToast(`🔔 يوجد ${pendingCount} طلب إجازة معلق بانتظار المراجعة.`);
+        }
+        restartCloudPolling();
+      }
+
+      function syncPaintToolbarState() {
+        const targetStaff = activeStaffId ? appState.staff.find(s => s.id === activeStaffId) : null;
+        const canEdit = canEditCalendar(targetStaff);
+        document.querySelectorAll(".paint-btn").forEach(btn => {
+          const cat = btn.getAttribute("data-cat");
+          btn.disabled = !canEdit;
+          btn.classList.toggle("active-tool", canEdit && cat === activePaintCat);
+        });
+        document.getElementById("calReadOnlyBanner").classList.toggle("hidden", canEdit);
+      }
+
+      function renderStaffCards() {
+        const grid = document.getElementById("staffCardsGrid");
+        grid.innerHTML = "";
+        let list = appState.staff;
+        if (session.role === "staff") {
+          list = appState.staff.filter(s => s.id === session.staffId);
+        } else if (session.role === "supervisor") {
+          list = appState.staff.filter(s => s.branchId === session.branchId && s.group === session.group);
+        } else {
+          list = appState.staff.filter(s => s.branchId === selectedBranchId && s.group === selectedGroup);
+        }
+
+        list.forEach(st => {
+          const c = computeCounters(st);
+          const u = st.uniform || createDefaultUniform(1);
+          const canEditUni = canEditUniform(st);
+          const canDelete = session.role === "supervisor" && st.branchId === session.branchId && st.group === session.group;
+          const bal = typeof st.annualBalance === "number" ? st.annualBalance : ANNUAL_BALANCE_DEFAULT;
+          const card = document.createElement("div");
+          card.className = "staff-card";
+          card.innerHTML = `
+            <div class="row" style="justify-content:space-between;">
+              <div style="font-weight:900;">${st.name}</div>
+              <span class="pill pill-gold">${st.code}</span>
+            </div>
+            <div class="mini-stat" style="border-color:rgba(245,185,53,0.65);">
+              <span>🏖️ رصيد الإجازة السنوية</span>
+              <strong style="color:var(--gold);">${bal} / ${ANNUAL_BALANCE_DEFAULT} يوم</strong>
+            </div>
+            <div class="grid-4">
+              <div class="mini-stat"><span>🏖️ منفذ</span><strong>${c.annual}</strong></div>
+              <div class="mini-stat"><span>⛔ غياب</span><strong>${c.absent}</strong></div>
+              <div class="mini-stat"><span>🏛️ عطلة</span><strong>${c.holiday}</strong></div>
+              <div class="mini-stat"><span>🩺 مرضي</span><strong>${c.sick}</strong></div>
+            </div>
+            <div class="mini-stat" style="border-color:rgba(249,115,22,0.65);">
+              <span>🟠 إضافي عطلات/أعياد</span>
+              <strong>${c.overtime}${c.holidayWorkBonus > 0 ? ` (+${c.holidayWorkBonus})` : ""}</strong>
+            </div>
+            <div class="uniform-box">
+              <div class="row" style="justify-content:space-between;">
+                <strong style="color:var(--gold);">🧥 اللبس والمقاسات</strong>
+                <span class="pill">${u.uniformStatus === "full" ? "مستلم ✓" : u.uniformStatus === "partial" ? "جزئي" : "لم يستلم"}</span>
+              </div>
+              <div class="muted">قميص: ${u.shirtSize} • بنطلون: ${u.pantsSize} • جاكيت: ${u.jacketSize} • حذاء: ${u.shoeSize} • كاب: ${u.capSize}</div>
+            </div>
+            <div class="row">
+              <button type="button" class="btn-gold" style="flex:1;" data-open-cal="${st.id}">فتح تقويم النتيجة</button>
+              <button type="button" class="btn-teal" data-open-uni="${st.id}">${canEditUni ? "تعديل اللبس" : "عرض اللبس"}</button>
+              ${canDelete ? `<button type="button" class="btn-red" data-del-staff="${st.id}">حذف</button>` : ""}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        document.getElementById("staffGridCountBadge").textContent = `${list.length} فرد`;
+      }
+
+      function renderGlobalSearch() {
+        const box = document.getElementById("globalSearchResults");
+        if (!box || session?.role !== "manager") return;
+        const q = (document.getElementById("globalSearchInput").value || "").trim().toLowerCase();
+        if (!q) { box.innerHTML = ""; return; }
+        const matches = appState.staff.filter(s =>
+          s.name.toLowerCase().includes(q) ||
+          s.code.toLowerCase().includes(q) ||
+          s.username.toLowerCase().includes(q) ||
+          s.branchName.toLowerCase().includes(q)
+        ).slice(0, 9);
+        box.innerHTML = matches.map(st => {
+          const bal = typeof st.annualBalance === "number" ? st.annualBalance : ANNUAL_BALANCE_DEFAULT;
+          return `
+            <div class="staff-card">
+              <div style="font-weight:800;">${st.name} <span class="muted">(${st.code})</span></div>
+              <div class="muted">${st.branchName} • رصيد: ${bal}/${ANNUAL_BALANCE_DEFAULT}</div>
+              <button type="button" class="btn-blue" data-open-cal="${st.id}">فتح التقويم</button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function getSatToFriIndex(dateObj) {
+        return (dateObj.getDay() + 1) % 7;
+      }
+
+      function getContinuousSatWeekIndex(year, monthIdx, day) {
+        const utcTarget = Date.UTC(year, monthIdx, day);
+        const utcAnchor = Date.UTC(2027, 0, 1);
+        const anchorSatOffset = (new Date(utcAnchor).getUTCDay() + 1) % 7;
+        const firstSatUtc = utcAnchor - anchorSatOffset * 86400000;
+        return Math.floor((utcTarget - firstSatUtc) / 86400000 / 7);
+      }
+
+      function computeMonthCounters(staff, year, monthIdx) {
+        const prefix = `${year}-${String(monthIdx + 1).padStart(2, "0")}-`;
+        const cal = staff.calendar || {};
+        let annual = 0;
+        let absent = 0;
+        let overtime = 0;
+        Object.entries(cal).forEach(([iso, cat]) => {
+          if (!iso.startsWith(prefix)) return;
+          if (cat === "annual") annual += 1;
+          if (cat === "absent") absent += 1;
+          if (cat === "overtime") overtime += 1;
+          const isHoliday = Boolean(getHolidayForIso(iso)) || cat === "holiday";
+          if (isHoliday && cat === "work") overtime += 1;
+        });
+        return { annual, absent, overtime };
+      }
+
+      function compactHolidayCaption(title) {
+        if (!title) return "";
+        const clean = title.split("/")[0].trim();
+        return clean.length > 7 ? `${clean.slice(0, 5)}...` : clean;
+      }
+
+      function renderMonthJumpBar(year) {
+        const bar = document.getElementById("calMonthJumpBar");
+        if (!bar) return;
+        bar.innerHTML = `<span class="muted">انتقال سريع:</span>` + MONTH_NAMES.map((name, idx) =>
+          `<button type="button" class="month-jump-btn" data-jump-month="${year}_${idx}">${name}</button>`
+        ).join("");
+      }
+
+      function renderCalendar() {
+        const st = appState.staff.find(s => s.id === activeStaffId);
+        if (!st) return;
+        const year = Number(document.getElementById("calYearSelect").value || 2027);
+        const bal = typeof st.annualBalance === "number" ? st.annualBalance : ANNUAL_BALANCE_DEFAULT;
+        document.getElementById("calTitle").textContent = `تقويم النتيجة ${year} (جميع الشهور الـ 12) — ${st.name}`;
+        document.getElementById("calSubtitle").textContent = `${st.branchName} • ${isLeapYear(year) ? "سنة كبيسة (فبراير 29 يوم)" : "سنة ميلادية"} • رصيد الإجازة: ${bal}/${ANNUAL_BALANCE_DEFAULT}`;
+
+        renderMonthJumpBar(year);
+
+        const strip = document.getElementById("calHolidaysStrip");
+        const yearHolidays = OFFICIAL_HOLIDAYS.filter(h => h.date.startsWith(`${year}-`));
+        strip.innerHTML = yearHolidays.length > 0
+          ? `<strong style="color:var(--gold);">عطلات ${year}:</strong>` + yearHolidays.map(h => `<span class="pill pill-gold">${h.date} — ${h.title}</span>`).join("")
+          : `<span class="muted">لا توجد عطلات رسمية مسجلة في ${year}.</span>`;
+
+        const scrollContainer = document.getElementById("calGrid");
+        scrollContainer.innerHTML = "";
+        const canEdit = canEditCalendar(st);
+
+        for (let monthIdx = 0; monthIdx < 12; monthIdx++) {
+          const monthNum = String(monthIdx + 1).padStart(2, "0");
+          const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+          const firstDaySatIdx = getSatToFriIndex(new Date(year, monthIdx, 1));
+          const totalCells = Math.ceil((firstDaySatIdx + daysInMonth) / 7) * 7;
+          const mCounters = computeMonthCounters(st, year, monthIdx);
+
+          const monthSec = document.createElement("section");
+          monthSec.className = "cal-month-section";
+          monthSec.id = `calMonthSection_${year}_${monthIdx}`;
+
+          const mHeader = document.createElement("div");
+          mHeader.className = "cal-month-header";
+          mHeader.innerHTML = `
+            <div class="cal-month-title-group">
+              <span class="cal-month-ar">${MONTH_NAMES[monthIdx]}</span>
+              <span class="cal-month-en">${MONTH_SHORT_EN[monthIdx]} ${year}</span>
+            </div>
+            <div class="cal-month-counters">س:${mCounters.annual} • م:${mCounters.absent} • ر:${mCounters.overtime}</div>
+          `;
+          monthSec.appendChild(mHeader);
+
+          const weekdayStrip = document.createElement("div");
+          weekdayStrip.className = "cal-weekday-strip";
+          weekdayStrip.innerHTML = WEEKDAY_STRIP_LABELS.map(lbl => `<div class="cal-weekday-pill">${lbl}</div>`).join("");
+          monthSec.appendChild(weekdayStrip);
+
+          const weeksWrap = document.createElement("div");
+          weeksWrap.className = "cal-weeks-wrap";
+
+          for (let weekIdx = 0; weekIdx < totalCells / 7; weekIdx++) {
+            const sampleDay = Math.min(daysInMonth, Math.max(1, weekIdx * 7 - firstDaySatIdx + 1));
+            const cycleWeekNum = getContinuousSatWeekIndex(year, monthIdx, sampleDay);
+            const isWhiteWeek = cycleWeekNum % 2 === 0;
+
+            const band = document.createElement("div");
+            band.className = `cal-week-band ${isWhiteWeek ? "week-band-white" : "week-band-black"}`;
+
+            const rowGrid = document.createElement("div");
+            rowGrid.className = "cal-grid";
+
+            for (let dow = 0; dow < 7; dow++) {
+              const cellIndex = weekIdx * 7 + dow;
+              const day = cellIndex - firstDaySatIdx + 1;
+
+              if (day < 1 || day > daysInMonth) {
+                const empty = document.createElement("div");
+                empty.className = "cal-day is-empty";
+                rowGrid.appendChild(empty);
+                continue;
+              }
+
+              const shortDay = SHORT_SAT_TO_FRI_NAMES[dow];
+              const iso = `${year}-${monthNum}-${String(day).padStart(2, "0")}`;
+              const hasExplicitCat = Boolean(st.calendar && Object.prototype.hasOwnProperty.call(st.calendar, iso));
+              const cat = hasExplicitCat ? st.calendar[iso] : "work";
+              const meta = getCategoryMeta(cat);
+              const holiday = getHolidayForIso(iso);
+              const isHolidayDay = Boolean(holiday) || cat === "holiday";
+              const isHolidayWorkBonus = isHolidayDay && cat === "work";
+
+              let captionText = "";
+              if (hasExplicitCat && cat !== "work") {
+                captionText = isHolidayWorkBonus ? "+إضافي" : meta.short;
+              } else if (holiday) {
+                captionText = compactHolidayCaption(holiday.title);
+              }
+
+              const rotClass = isWhiteWeek ? "rot-white" : "rot-black";
+              const paintedClass = hasExplicitCat && cat !== "work" ? `is-painted cat-${cat}` : "";
+
+              const cell = document.createElement("div");
+              cell.className = `cal-day ${rotClass} ${paintedClass} ${isHolidayDay ? "is-holiday-day" : ""}`;
+              cell.title = `${iso} (${shortDay}) — ${holiday ? holiday.title + " • " : ""}${meta.label}`;
+              cell.innerHTML = `
+                ${isHolidayDay ? `<span class="holiday-orange-tag"></span>` : ""}
+                <div class="cal-day-num">${day}</div>
+                <div class="cal-day-name">${shortDay}</div>
+                ${captionText ? `<span class="cal-cat-pill">${captionText}</span>` : ""}
+              `;
+              cell.onclick = async () => {
+                if (!canEdit) {
+                  showToast("تعديل أو مسح الأيام متاح للمدير العام أو مشرف المجموعة فقط.");
+                  return;
+                }
+                const prevScrollTop = scrollContainer.scrollTop;
+                if (activePaintCat === "clear") {
+                  const refunded = clearCalendarDayWithRefund(st, iso);
+                  saveLocalState(true);
+                  await pushStateToCloud(true);
+                  renderAll();
+                  document.getElementById("calGrid").scrollTop = prevScrollTop;
+                  showToast(refunded ? `تم مسح ${iso} واسترداد يوم من رصيد الإجازة ✓` : `تم مسح يوم ${iso}.`);
+                  return;
+                }
+                const prevCat = st.calendar[iso];
+                st.calendar[iso] = activePaintCat;
+                if (activePaintCat === "annual" && prevCat !== "annual") {
+                  st.annualBalance = (typeof st.annualBalance === "number" ? st.annualBalance : ANNUAL_BALANCE_DEFAULT) - 1;
+                } else if (prevCat === "annual" && activePaintCat !== "annual") {
+                  st.annualBalance = (typeof st.annualBalance === "number" ? st.annualBalance : ANNUAL_BALANCE_DEFAULT) + 1;
+                }
+                saveLocalState(true);
+                await pushStateToCloud(true);
+                renderAll();
+                document.getElementById("calGrid").scrollTop = prevScrollTop;
+                if (isHolidayDay && activePaintCat === "work") {
+                  showToast(`🟠 تم احتساب إضافي عطلة تلقائياً لعمله في ${iso}`);
+                }
+              };
+              rowGrid.appendChild(cell);
+            }
+
+            band.appendChild(rowGrid);
+            weeksWrap.appendChild(band);
+          }
+
+          monthSec.appendChild(weeksWrap);
+          scrollContainer.appendChild(monthSec);
+        }
+        syncPaintToolbarState();
+      }
+
+      function renderAll() {
+        if (!session) return;
+        document.getElementById("authSection").classList.add("hidden");
+        document.getElementById("workspaceSection").classList.remove("hidden");
+        document.getElementById("btnLogoutTop").classList.remove("hidden");
+
+        const isManager = session.role === "manager";
+        const isSupervisor = session.role === "supervisor";
+        const isStaff = session.role === "staff";
+
+        document.getElementById("supervisorStaffAccountsCard").classList.toggle("hidden", !isSupervisor);
+        document.getElementById("managerCloudSummaryCard").classList.toggle("hidden", !isManager);
+        document.getElementById("managerExtraCards").classList.toggle("hidden", !isManager);
+        document.getElementById("managerToolsSection").classList.toggle("hidden", !isManager);
+        document.getElementById("staffRequestCard").classList.toggle("hidden", !isStaff);
+        document.getElementById("scopeBarCard").classList.toggle("hidden", isStaff);
+
+        if (isManager) {
+          document.getElementById("wsTitle").textContent = "لوحة القيادة — المدير العام";
+          document.getElementById("wsSubtitle").textContent = "المدير العام: حاتم عبد الرحمن • نائب المدير: محمد خالد";
+          setCloudStatus(cloudCfg.enabled && cloudCfg.url ? "online" : "offline", cloudCfg.enabled && cloudCfg.url ? "متصل بالسحابة" : "محلي فقط (غير مربوط)");
+        } else if (isSupervisor) {
+          selectedBranchId = session.branchId;
+          selectedGroup = session.group;
+          const b = BRANCHES.find(x => x.id === selectedBranchId) || BRANCHES[0];
+          const supName = getSupervisorDisplayName(selectedBranchId, selectedGroup);
+          document.getElementById("wsTitle").textContent = `لوحة المشرف — ${b.name} • ${selectedGroup === "A" ? "المجموعة أ" : "المجموعة ب"}`;
+          document.getElementById("wsSubtitle").textContent = `المشرف: ${supName}`;
+        } else {
+          const me = appState.staff.find(s => s.id === session.staffId) || appState.staff[0];
+          document.getElementById("wsTitle").textContent = `بوابة فرد الأمن — ${me.name}`;
+          document.getElementById("wsSubtitle").textContent = `كود: ${me.code} • الرصيد: ${me.annualBalance}/${ANNUAL_BALANCE_DEFAULT} يوم`;
+        }
+
+        const bSel = document.getElementById("branchSelect");
+        const gSel = document.getElementById("groupSelect");
+        bSel.innerHTML = "";
+        BRANCHES.forEach(b => {
+          if (isSupervisor && b.id !== selectedBranchId) return;
+          const o = document.createElement("option");
+          o.value = b.id;
+          o.textContent = b.name;
+          if (b.id === selectedBranchId) o.selected = true;
+          bSel.appendChild(o);
+        });
+        gSel.value = selectedGroup;
+        bSel.disabled = isSupervisor;
+        gSel.disabled = isSupervisor;
+
+        document.getElementById("scopeSupervisorLabel").textContent = `المشرف: ${getSupervisorDisplayName(selectedBranchId, selectedGroup)}`;
+
+        const pending = (appState.leaveRequests || []).filter(r => r.status === "pending");
+        const scopedPending = pending.filter(r => isRequestInSessionScope(r));
+        document.getElementById("statTotalStaff").textContent = String(appState.staff.length);
+        document.getElementById("statPendingLeaves").textContent = String(pending.length);
+        document.getElementById("pendingLeavesBadge").textContent = String(scopedPending.length);
+
+        const pendingCard = document.getElementById("pendingLeavesCard");
+        if ((isManager || isSupervisor) && scopedPending.length > 0) {
+          pendingCard.classList.remove("hidden");
+          document.getElementById("pendingLeavesList").innerHTML = scopedPending.map(req => {
+            const meta = getCategoryMeta(req.category);
+            return `
+              <div class="staff-card">
+                <div style="font-weight:800;">🔔 ${req.staffName} (${req.code})</div>
+                <div class="muted">${req.branchName} • ${req.group === "A" ? "المجموعة أ" : "المجموعة ب"} • ${meta.icon} ${meta.label}</div>
+                <div class="muted">من ${req.startDate} إلى ${req.endDate}</div>
+                ${canDecideLeave(req) ? `
+                  <div class="row">
+                    <button type="button" class="btn-green" data-decide="approved" data-id="${req.id}">قبول وتلوين وحذف الطلب</button>
+                    <button type="button" class="btn-red" data-decide="rejected" data-id="${req.id}">رفض وحذف</button>
+                  </div>
+                ` : `<span class="pill pill-gold">بانتظار الاعتماد</span>`}
+              </div>
+            `;
+          }).join("");
+        } else {
+          pendingCard.classList.add("hidden");
+        }
+
+        syncPaintToolbarState();
+        renderStaffCards();
+        renderGlobalSearch();
+        if (activeStaffId) renderCalendar();
+      }
+
+      // Reliable 3-Gate switching (delegation + direct + pointerdown + keyboard)
+      function handleGateTabTrigger(gate, ev) {
+        if (!gate) return;
+        const now = Date.now();
+        if (ev && ev.type === "click" && now - lastGateSwitchTs < 80) return;
+        lastGateSwitchTs = now;
+        switchGate(gate, gate === "supervisor");
+      }
+
+      const gateContainer = document.getElementById("gateTabsContainer");
+      if (gateContainer) {
+        gateContainer.addEventListener("pointerdown", (e) => {
+          const tab = e.target.closest(".gate-tab[data-gate]");
+          if (!tab) return;
+          handleGateTabTrigger(tab.getAttribute("data-gate"), e);
+        });
+        gateContainer.addEventListener("click", (e) => {
+          const tab = e.target.closest(".gate-tab[data-gate]");
+          if (!tab) return;
+          e.preventDefault();
+          handleGateTabTrigger(tab.getAttribute("data-gate"), e);
+        });
+      }
+      ["gateTabManager", "gateTabSupervisor", "gateTabStaff"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleGateTabTrigger(btn.getAttribute("data-gate"), e);
+          }
+        });
+      });
+
+      document.getElementById("calMonthJumpBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-jump-month]");
+        if (!btn) return;
+        const target = document.getElementById(`calMonthSection_${btn.getAttribute("data-jump-month")}`);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("btnOpenBranchPicker").onclick = openBranchPickerModal;
+      document.getElementById("btnCloseBranchPicker").onclick = () => document.getElementById("branchPickerModal").classList.add("hidden");
+      document.getElementById("btnTogglePass").onclick = () => {
+        const p = document.getElementById("loginPass");
+        p.type = p.type === "password" ? "text" : "password";
+      };
+
+      // Forgot Password / Recovery PIN Reset
+      document.getElementById("btnForgotPass").onclick = () => {
+        document.getElementById("recoveryPinInput").value = "";
+        document.getElementById("recoveryNewUserInput").value = "";
+        document.getElementById("recoveryNewPassInput").value = "";
+        const err = document.getElementById("recoveryErrorBox");
+        err.textContent = "";
+        err.classList.add("hidden");
+        document.getElementById("forgotPassModal").classList.remove("hidden");
+      };
+      document.getElementById("btnCloseForgotPass").onclick = () => document.getElementById("forgotPassModal").classList.add("hidden");
+      document.getElementById("recoveryForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const pin = (document.getElementById("recoveryPinInput").value || "").trim();
+        const newUser = (document.getElementById("recoveryNewUserInput").value || "").trim().toLowerCase();
+        const newPass = (document.getElementById("recoveryNewPassInput").value || "").trim();
+        const mgr = normalizeManagerAccount(appState.managerAccount);
+        const err = document.getElementById("recoveryErrorBox");
+        if (pin !== mgr.recoveryPin) {
+          err.textContent = "رمز الاسترداد السري (Recovery PIN) غير صحيح.";
+          err.classList.remove("hidden");
+          return;
+        }
+        appState.managerAccount = { ...mgr, username: newUser || mgr.username, password: newPass || mgr.password };
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        document.getElementById("forgotPassModal").classList.add("hidden");
+        switchGate("manager", false);
+        showToast("تم تحديث بيانات المدير العام بنجاح ✓");
+      };
+
+      // Manager Account Modal
+      document.getElementById("btnOpenManagerAccountModal").onclick = () => {
+        if (session?.role !== "manager") return;
+        const mgr = normalizeManagerAccount(appState.managerAccount);
+        document.getElementById("mgrUsernameInput").value = mgr.username;
+        document.getElementById("mgrPasswordInput").value = mgr.password;
+        document.getElementById("mgrRecoveryPinInput").value = mgr.recoveryPin;
+        document.getElementById("managerAccountModal").classList.remove("hidden");
+      };
+      document.getElementById("btnCloseManagerAccountModal").onclick = () => document.getElementById("managerAccountModal").classList.add("hidden");
+      document.getElementById("managerAccountForm").onsubmit = async (e) => {
+        e.preventDefault();
+        if (session?.role !== "manager") return;
+        appState.managerAccount = {
+          username: (document.getElementById("mgrUsernameInput").value || "manager").trim().toLowerCase(),
+          password: (document.getElementById("mgrPasswordInput").value || "1234").trim(),
+          recoveryPin: (document.getElementById("mgrRecoveryPinInput").value || "202700").trim()
+        };
+        session.username = appState.managerAccount.username;
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        document.getElementById("managerAccountModal").classList.add("hidden");
+        showToast("تم حفظ بيانات المدير العام ✓");
+      };
+
+      document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        performLogin();
+      });
+
+      document.getElementById("btnSaveNowTop").onclick = async () => {
+        saveLocalState(true);
+        if (cloudCfg.enabled && cloudCfg.url) await pushStateToCloud(false);
+        else showToast("تم حفظ التغييرات محلياً ✓");
+      };
+
+      document.getElementById("btnLogoutTop").onclick = async () => {
+        lockCloudSettingsModal();
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        session = null;
+        activeStaffId = null;
+        activeUniformStaffId = null;
+        document.getElementById("workspaceSection").classList.add("hidden");
+        document.getElementById("btnLogoutTop").classList.add("hidden");
+        document.getElementById("authSection").classList.remove("hidden");
+        switchGate(currentGate, false);
+      };
+
+      document.getElementById("btnTestAlarmTop").onclick = () => { playBellAlarm(); showToast("🔔 تم تشغيل اختبار المنبه."); };
+      document.getElementById("btnMuteTop").onclick = () => {
+        soundMuted = !soundMuted;
+        document.getElementById("btnMuteTop").textContent = soundMuted ? "🔇 الصوت: مكتوم" : "🔊 الصوت: مفعّل";
+      };
+
+      // Developer-locked Cloud Sync
+      document.getElementById("btnOpenCloudSettingsModal").onclick = () => {
+        if (session?.role !== "manager") return;
+        openDevCloudAuthModal();
+      };
+      document.getElementById("btnCloseDevCloudAuthModal").onclick = () => {
+        document.getElementById("devCloudAuthModal").classList.add("hidden");
+      };
+      document.getElementById("devCloudAuthForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const entered = (document.getElementById("devCloudPassInput").value || "").trim();
+        const enteredHash = await sha256Hex(entered);
+        const expectedHash = await getExpectedDevHash();
+        const errBox = document.getElementById("devCloudAuthError");
+        if (entered !== DEFAULT_DEV_CLOUD_PASS && enteredHash !== expectedHash) {
+          errBox.textContent = "باسوورد المطور غير صحيح — يرجى التوجه إلى المطور محمود عبد المطلب لتعديل إعدادات الربط السحابي.";
+          errBox.classList.remove("hidden");
+          return;
+        }
+        devCloudUnlocked = true;
+        document.getElementById("devCloudAuthModal").classList.add("hidden");
+        document.getElementById("cloudDbUrlInput").value = cloudCfg.url || "";
+        document.getElementById("cloudAuthTokenInput").value = cloudCfg.token || "";
+        document.getElementById("cloudRoomInput").value = cloudCfg.room || "nacita_october_portal";
+        document.getElementById("cloudPollSecInput").value = cloudCfg.pollSec || 25;
+        document.getElementById("cloudSettingsModal").classList.remove("hidden");
+      };
+      document.getElementById("btnCloseCloudSettingsModal").onclick = lockCloudSettingsModal;
+
+      document.getElementById("btnSaveCloudLink").onclick = async () => {
+        if (!devCloudUnlocked || session?.role !== "manager") { showToast("يرجى التوجه إلى المطور محمود عبد المطلب."); return; }
+        cloudCfg = {
+          url: document.getElementById("cloudDbUrlInput").value.trim(),
+          token: document.getElementById("cloudAuthTokenInput").value.trim(),
+          room: document.getElementById("cloudRoomInput").value.trim() || "nacita_october_portal",
+          pollSec: Math.max(3, Math.min(120, Number(document.getElementById("cloudPollSecInput").value) || 25)),
+          enabled: Boolean(document.getElementById("cloudDbUrlInput").value.trim())
+        };
+        saveCloudConfig(cloudCfg);
+        restartCloudPolling();
+        if (cloudCfg.enabled) await pushStateToCloud(false);
+        else setCloudStatus("offline", "محلي فقط (غير مربوط)");
+      };
+      document.getElementById("btnTestCloudConnection").onclick = async () => {
+        const candidateUrl = (document.getElementById("cloudDbUrlInput").value || "").trim();
+        const candidateRoom = (document.getElementById("cloudRoomInput").value || "nacita_october_portal").trim();
+        if (!candidateUrl) { showToast("أدخل رابط قاعدة البيانات أولاً."); return; }
+        try {
+          const res = await fetch(`${candidateUrl.replace(/\/+$/, "")}/portals/${encodeURIComponent(candidateRoom)}.json`, { cache: "no-store" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          appendCloudLog("اختبار الاتصال ناجح ✓");
+          showToast("اختبار الاتصال السحابي ناجح ✓");
+        } catch (err) {
+          appendCloudLog(`فشل الاختبار: ${err.message}`);
+          showToast(`فشل الاختبار: ${err.message}`);
+        }
+      };
+      document.getElementById("btnSyncNowCloud").onclick = async () => { await pullStateFromCloud(false); };
+      document.getElementById("btnPushLocalToCloud").onclick = async () => { await pushStateToCloud(false); };
+      document.getElementById("btnClearCloudLink").onclick = () => {
+        if (!devCloudUnlocked || session?.role !== "manager") { showToast("يرجى التوجه إلى المطور محمود عبد المطلب."); return; }
+        cloudCfg = { url: "", token: "", room: "nacita_october_portal", pollSec: 25, enabled: false };
+        saveCloudConfig(cloudCfg);
+        document.getElementById("cloudDbUrlInput").value = "";
+        document.getElementById("cloudAuthTokenInput").value = "";
+        restartCloudPolling();
+        showToast("تم مسح بيانات الربط المحلية.");
+      };
+
+      function handleOpenCalOrUni(e) {
+        const calBtn = e.target.closest("[data-open-cal]");
+        if (calBtn) {
+          const st = appState.staff.find(s => s.id === calBtn.getAttribute("data-open-cal"));
+          if (!st) return;
+          activeStaffId = st.id;
+          document.getElementById("calendarSection").classList.remove("hidden");
+          renderCalendar();
+          document.getElementById("calendarSection").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+        const uniBtn = e.target.closest("[data-open-uni]");
+        if (uniBtn) {
+          const st = appState.staff.find(s => s.id === uniBtn.getAttribute("data-open-uni"));
+          if (!st) return;
+          activeUniformStaffId = st.id;
+          const u = st.uniform || createDefaultUniform(1);
+          const editable = canEditUniform(st);
+          document.getElementById("uniformModalTitle").textContent = `🧥 اللبس والمقاسات — ${st.name}`;
+          document.getElementById("uniformModalSubtitle").textContent = `${st.branchName} • كود ${st.code}`;
+          document.getElementById("uniShirtSize").value = u.shirtSize;
+          document.getElementById("uniPantsSize").value = u.pantsSize;
+          document.getElementById("uniJacketSize").value = u.jacketSize;
+          document.getElementById("uniShoeSize").value = u.shoeSize;
+          document.getElementById("uniCapSize").value = u.capSize;
+          document.getElementById("uniStatus").value = u.uniformStatus;
+          document.getElementById("uniNotes").value = u.uniformNotes || "";
+          ["uniShirtSize", "uniPantsSize", "uniJacketSize", "uniShoeSize", "uniCapSize", "uniStatus", "uniNotes"].forEach(id => {
+            document.getElementById(id).disabled = !editable;
+          });
+          document.getElementById("btnSaveUniform").classList.toggle("hidden", !editable);
+          document.getElementById("uniformReadOnlyNotice").classList.toggle("hidden", editable);
+          document.getElementById("uniformModal").classList.remove("hidden");
+          return;
+        }
+        const delBtn = e.target.closest("[data-del-staff]");
+        if (delBtn) {
+          const st = appState.staff.find(s => s.id === delBtn.getAttribute("data-del-staff"));
+          if (!st || session.role !== "supervisor") return;
+          pendingDeleteStaffId = st.id;
+          document.getElementById("deleteStaffMessage").textContent = `هل أنت متأكد من حذف "${st.name}" (${st.code}) من مجموعتك؟`;
+          document.getElementById("deleteStaffModal").classList.remove("hidden");
+        }
+      }
+
+      document.getElementById("staffCardsGrid").addEventListener("click", handleOpenCalOrUni);
+      document.getElementById("globalSearchResults").addEventListener("click", handleOpenCalOrUni);
+
+      document.getElementById("btnCloseUniformModal").onclick = () => document.getElementById("uniformModal").classList.add("hidden");
+      document.getElementById("uniformForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const st = appState.staff.find(s => s.id === activeUniformStaffId);
+        if (!st || !canEditUniform(st)) return;
+        st.uniform = {
+          shirtSize: document.getElementById("uniShirtSize").value,
+          pantsSize: document.getElementById("uniPantsSize").value.trim() || "-",
+          jacketSize: document.getElementById("uniJacketSize").value,
+          shoeSize: document.getElementById("uniShoeSize").value.trim() || "-",
+          capSize: document.getElementById("uniCapSize").value.trim() || "Standard",
+          uniformStatus: document.getElementById("uniStatus").value,
+          uniformNotes: document.getElementById("uniNotes").value.trim()
+        };
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        document.getElementById("uniformModal").classList.add("hidden");
+        renderAll();
+        showToast("تم حفظ ومزامنة اللبس والمقاسات ✓");
+      };
+
+      document.getElementById("btnOpenAddStaffModal").onclick = () => {
+        if (!session || session.role !== "supervisor") return;
+        const b = BRANCHES.find(x => x.id === session.branchId) || BRANCHES[0];
+        const gNum = session.group === "A" ? 1 : 2;
+        const nextNum = appState.staff.filter(s => s.branchId === session.branchId && s.group === session.group).length + 1;
+        document.getElementById("newStaffNameInput").value = "";
+        document.getElementById("newStaffCodeInput").value = `${b.id}-${gNum}-${String(nextNum).padStart(2, "0")}`;
+        document.getElementById("newStaffUsernameInput").value = `staff_${b.id}_${gNum}_${nextNum}`;
+        document.getElementById("newStaffPasswordInput").value = "1234";
+        document.getElementById("addStaffModal").classList.remove("hidden");
+      };
+      document.getElementById("btnCloseAddStaffModal").onclick = () => document.getElementById("addStaffModal").classList.add("hidden");
+      document.getElementById("addStaffForm").onsubmit = async (e) => {
+        e.preventDefault();
+        if (!session || session.role !== "supervisor") return;
+        const b = BRANCHES.find(x => x.id === session.branchId) || BRANCHES[0];
+        const name = document.getElementById("newStaffNameInput").value.trim();
+        const code = document.getElementById("newStaffCodeInput").value.trim();
+        const username = document.getElementById("newStaffUsernameInput").value.trim().toLowerCase();
+        const password = document.getElementById("newStaffPasswordInput").value.trim() || "1234";
+        if (!name || !code || !username) return;
+        const defUni = createDefaultUniform(appState.staff.length + 1);
+        appState.staff.push({
+          id: `${session.branchId}_${session.group}_${Date.now()}`,
+          code, username, password, name,
+          branchId: session.branchId, branchName: b.name, group: session.group,
+          annualBalance: ANNUAL_BALANCE_DEFAULT, leaveLedger: [], calendar: {},
+          uniform: {
+            ...defUni,
+            shirtSize: document.getElementById("newStaffShirtInput").value,
+            pantsSize: document.getElementById("newStaffPantsInput").value.trim() || defUni.pantsSize,
+            shoeSize: document.getElementById("newStaffShoeInput").value.trim() || defUni.shoeSize
+          }
+        });
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        document.getElementById("addStaffModal").classList.add("hidden");
+        renderAll();
+        showToast(`تمت إضافة "${name}" ✓`);
+      };
+
+      document.getElementById("btnCancelDeleteStaff").onclick = () => { pendingDeleteStaffId = null; document.getElementById("deleteStaffModal").classList.add("hidden"); };
+      document.getElementById("btnConfirmDeleteStaff").onclick = async () => {
+        if (!pendingDeleteStaffId || session?.role !== "supervisor") return;
+        appState.staff = appState.staff.filter(s => s.id !== pendingDeleteStaffId);
+        pendingDeleteStaffId = null;
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        document.getElementById("deleteStaffModal").classList.add("hidden");
+        renderAll();
+        showToast("تم حذف الفرد وتحديث العدد ✓");
+      };
+
+      document.getElementById("btnOpenSupervisorStaffAccountsModal").onclick = () => {
+        if (!session || session.role !== "supervisor") return;
+        const groupStaff = appState.staff.filter(s => s.branchId === session.branchId && s.group === session.group);
+        document.getElementById("supervisorStaffAccountsList").innerHTML = groupStaff.map(st => `
+          <div class="staff-card">
+            <input type="text" data-staff-id="${st.id}" data-field="name" value="${escapeHtmlAttr(st.name)}" placeholder="اسم الفرد" />
+            <input type="text" data-staff-id="${st.id}" data-field="code" value="${escapeHtmlAttr(st.code)}" placeholder="الكود" />
+            <input type="text" data-staff-id="${st.id}" data-field="username" value="${escapeHtmlAttr(st.username)}" placeholder="اسم المستخدم" />
+            <input type="text" data-staff-id="${st.id}" data-field="password" value="${escapeHtmlAttr(st.password)}" placeholder="كلمة المرور" />
+          </div>
+        `).join("");
+        document.getElementById("supervisorStaffAccountsModal").classList.remove("hidden");
+      };
+      document.getElementById("btnCloseSupervisorStaffAccountsModal").onclick = () => document.getElementById("supervisorStaffAccountsModal").classList.add("hidden");
+      document.getElementById("btnSaveSupervisorStaffAccounts").onclick = async () => {
+        document.querySelectorAll("#supervisorStaffAccountsList input[data-staff-id]").forEach(inp => {
+          const st = appState.staff.find(s => s.id === inp.getAttribute("data-staff-id"));
+          if (!st) return;
+          const field = inp.getAttribute("data-field");
+          const val = inp.value.trim();
+          if (val) st[field] = field === "username" ? val.toLowerCase() : val;
+        });
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        document.getElementById("supervisorStaffAccountsModal").classList.add("hidden");
+        renderAll();
+        showToast("تم حفظ حسابات الأفراد ✓");
+      };
+
+      document.getElementById("btnOpenSupervisorAccountsModal").onclick = () => {
+        if (!session || session.role !== "manager") return;
+        const accs = normalizeSupervisorAccounts(appState.supervisorAccounts);
+        document.getElementById("supervisorAccountsList").innerHTML = Object.values(accs).map(acc => `
+          <div class="staff-card">
+            <div style="font-weight:900;color:var(--gold);">${acc.branchName} — ${acc.group === "A" ? "المجموعة أ" : "المجموعة ب"}</div>
+            <label class="muted">اسم المشرف</label>
+            <input type="text" data-sup-key="${acc.key}" data-field="supervisorName" value="${escapeHtmlAttr(acc.supervisorName || acc.label)}" />
+            <label class="muted">اسم المستخدم</label>
+            <input type="text" data-sup-key="${acc.key}" data-field="username" value="${escapeHtmlAttr(acc.username)}" />
+            <label class="muted">كلمة المرور</label>
+            <input type="text" data-sup-key="${acc.key}" data-field="password" value="${escapeHtmlAttr(acc.password)}" />
+          </div>
+        `).join("");
+        document.getElementById("supervisorAccountsModal").classList.remove("hidden");
+      };
+      document.getElementById("btnCloseSupervisorAccountsModal").onclick = () => document.getElementById("supervisorAccountsModal").classList.add("hidden");
+      document.getElementById("btnSaveSupervisorAccounts").onclick = async () => {
+        const accs = normalizeSupervisorAccounts(appState.supervisorAccounts);
+        document.querySelectorAll("#supervisorAccountsList input[data-sup-key]").forEach(inp => {
+          const key = inp.getAttribute("data-sup-key");
+          const field = inp.getAttribute("data-field");
+          const val = inp.value.trim();
+          if (!accs[key] || !val) return;
+          if (field === "username") accs[key].username = val.toLowerCase();
+          else if (field === "supervisorName") { accs[key].supervisorName = val; accs[key].label = val; }
+          else accs[key][field] = val;
+        });
+        appState.supervisorAccounts = accs;
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        document.getElementById("supervisorAccountsModal").classList.add("hidden");
+        renderAll();
+        showToast("تم حفظ أسماء وحسابات المشرفين ✓");
+      };
+
+      document.getElementById("btnOpenPortalSettingsModal").onclick = () => {
+        document.getElementById("portalDefaultPollInput").value = cloudCfg.pollSec || 25;
+        document.getElementById("portalSettingsModal").classList.remove("hidden");
+      };
+      document.getElementById("btnClosePortalSettingsModal").onclick = () => document.getElementById("portalSettingsModal").classList.add("hidden");
+      document.getElementById("btnExportJsonBackup").onclick = () => {
+        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), state: appState }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `nacita-october-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+      document.getElementById("btnImportJsonTrigger").onclick = () => document.getElementById("importJsonFileInput").click();
+      document.getElementById("importJsonFileInput").onchange = async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          const inc = parsed.state && Array.isArray(parsed.state.staff) ? parsed.state : parsed;
+          if (!Array.isArray(inc.staff)) return;
+          appState = {
+            updatedAt: Date.now(),
+            managerAccount: normalizeManagerAccount(inc.managerAccount),
+            staff: normalizeStaffList(inc.staff),
+            leaveRequests: Array.isArray(inc.leaveRequests) ? inc.leaveRequests : [],
+            supervisorAccounts: normalizeSupervisorAccounts(inc.supervisorAccounts)
+          };
+          saveLocalState(true);
+          await pushStateToCloud(true);
+          renderAll();
+          showToast("تم استيراد النسخة الاحتياطية ✓");
+        } catch { showToast("ملف JSON غير صالح."); }
+      };
+      document.getElementById("btnResetDemoData").onclick = async () => {
+        cloudCfg.pollSec = Math.max(3, Math.min(120, Number(document.getElementById("portalDefaultPollInput").value) || 25));
+        saveCloudConfig(cloudCfg);
+        appState = createDefaultState();
+        activeStaffId = null;
+        document.getElementById("calendarSection").classList.add("hidden");
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        restartCloudPolling();
+        document.getElementById("portalSettingsModal").classList.add("hidden");
+        renderAll();
+        showToast("تمت إعادة ضبط البيانات.");
+      };
+
+      document.getElementById("branchSelect").onchange = (e) => { if (session?.role !== "supervisor") { selectedBranchId = e.target.value; renderAll(); } };
+      document.getElementById("groupSelect").onchange = (e) => { if (session?.role !== "supervisor") { selectedGroup = e.target.value; renderAll(); } };
+      document.getElementById("globalSearchInput").oninput = renderGlobalSearch;
+      document.getElementById("btnClearSearch").onclick = () => { document.getElementById("globalSearchInput").value = ""; renderGlobalSearch(); };
+
+      document.getElementById("staffLeaveForm").onsubmit = async (e) => {
+        e.preventDefault();
+        if (session?.role !== "staff") return;
+        const st = appState.staff.find(s => s.id === session.staffId);
+        if (!st) return;
+        const prevPendingIds = (appState.leaveRequests || []).filter(r => r.status === "pending").map(r => r.id);
+        appState.leaveRequests.push({
+          id: `lr_${Date.now()}`, staffId: st.id, staffName: st.name, code: st.code,
+          branchId: st.branchId, branchName: st.branchName, group: st.group,
+          category: document.getElementById("leaveCategoryInput").value,
+          startDate: document.getElementById("leaveStartInput").value,
+          endDate: document.getElementById("leaveEndInput").value,
+          status: "pending", createdAt: Date.now()
+        });
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        notifyNewLeaveRequests(prevPendingIds);
+        showToast("تم إرسال الطلب بنجاح إلى المشرف المختص والمدير العام.");
+      };
+
+      document.getElementById("pendingLeavesList").addEventListener("click", async (e) => {
+        const btn = e.target.closest("button[data-decide]");
+        if (!btn) return;
+        const reqId = btn.getAttribute("data-id");
+        const req = appState.leaveRequests.find(r => r.id === reqId);
+        if (!req || !canDecideLeave(req)) {
+          showToast("اعتماد أو رفض هذا الطلب متاح للمدير العام أو مشرف المجموعة المختص فقط.");
+          return;
+        }
+        const decision = btn.getAttribute("data-decide");
+        if (decision === "approved") {
+          const st = appState.staff.find(s => s.id === req.staffId);
+          if (st) applyLeaveApproval(st, req);
+        }
+        appState.leaveRequests = appState.leaveRequests.filter(r => r.id !== reqId);
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        renderAll();
+        showToast(decision === "approved" ? "تم قبول الطلب وتلوين التقويم وخصم الرصيد وحذف الطلب ✓" : "تم رفض وحذف الطلب.");
+      });
+
+      document.getElementById("btnClearScopedLeaves").onclick = async () => {
+        if (!session || (session.role !== "manager" && session.role !== "supervisor")) return;
+        appState.leaveRequests = (appState.leaveRequests || []).filter(r => !isRequestInSessionScope(r));
+        saveLocalState(true);
+        await pushStateToCloud(true);
+        renderAll();
+        showToast("تم حذف طلبات النطاق.");
+      };
+
+      document.querySelectorAll(".paint-btn").forEach(btn => {
+        btn.onclick = () => {
+          const targetStaff = activeStaffId ? appState.staff.find(s => s.id === activeStaffId) : null;
+          if (!canEditCalendar(targetStaff)) {
+            showToast("تعديل أو مسح الأيام متاح للمدير العام أو مشرف المجموعة فقط.");
+            return;
+          }
+          activePaintCat = btn.getAttribute("data-cat");
+          syncPaintToolbarState();
+          showToast(`تم اختيار أداة التقويم: ${getCategoryMeta(activePaintCat).label}`);
+        };
+      });
+
+      document.getElementById("btnToggleHolidaysModal").onclick = () => {
+        document.getElementById("holidaysModalList").innerHTML = OFFICIAL_HOLIDAYS.map(h => `
+          <div class="staff-card">
+            <div style="font-weight:900;color:var(--gold);">${h.title}</div>
+            <div class="muted">الميلادي: ${h.date} • الهجري: ${h.hijri}</div>
+          </div>
+        `).join("");
+        document.getElementById("holidaysModal").classList.remove("hidden");
+      };
+      document.getElementById("btnCloseHolidaysModal").onclick = () => document.getElementById("holidaysModal").classList.add("hidden");
+      document.getElementById("calYearSelect").onchange = renderCalendar;
+      document.getElementById("btnCloseCalendar").onclick = () => { activeStaffId = null; document.getElementById("calendarSection").classList.add("hidden"); };
+
+      if (bc) {
+        bc.onmessage = (ev) => {
+          if (ev.data?.type === "STATE_UPDATE" && ev.data.state) {
+            const prevPendingIds = (appState.leaveRequests || []).filter(r => r.status === "pending").map(r => r.id);
+            appState = {
+              updatedAt: Number(ev.data.state.updatedAt) || Date.now(),
+              managerAccount: normalizeManagerAccount(ev.data.state.managerAccount),
+              staff: normalizeStaffList(ev.data.state.staff),
+              leaveRequests: Array.isArray(ev.data.state.leaveRequests) ? ev.data.state.leaveRequests : [],
+              supervisorAccounts: normalizeSupervisorAccounts(ev.data.state.supervisorAccounts)
+            };
+            notifyNewLeaveRequests(prevPendingIds);
+            renderAll();
+          }
+        };
+      }
+
+      try {
+        document.getElementById("authSection").classList.remove("hidden");
+        switchGate("supervisor", false);
+        restartCloudPolling();
+      } catch (err) {
+        console.error("Portal init error:", err);
+        document.getElementById("authSection").classList.remove("hidden");
+        setAuthError("حدث خطأ أثناء تهيئة البوابة، يرجى تحديث الصفحة.");
+      }
+    })();
+  </script>
+</body>
+</html>
